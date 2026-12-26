@@ -1,0 +1,24 @@
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# macOS and network-share metadata
+.DS_Store
+._*
+__MACOSX/
+
+# Local settings
+.env
+.env.*
+!.env.example
+
+# Scratch outputs from CONTRIBUTING.md and release packaging
+/proof.png
+/my-proof.svg
+/my-sign.svg
+/El-Ostaa-*.zip
+
+# Keep the desktop and web fonts, specimens and welded examples in Git.

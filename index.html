@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Ostaa • خط الأسطى</title>
+<link rel="stylesheet" href="fonts/web/el-ostaa.css">
+<style>
+*{box-sizing:border-box}
+body{background:#fdf0d8;color:#093547;margin:0 auto;padding:3.5vw;max-width:1240px;font:16px system-ui,sans-serif}
+header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid;padding-bottom:18px;margin-bottom:20px}
+h1{margin:0;font:700 20px monospace;letter-spacing:2px}
+header span{font:36px "El Ostaa"}
+input,button,textarea{accent-color:#aa3516;color:inherit}
+button{border:1px solid #ac9878;border-radius:6px;background:transparent;padding:5px 12px;cursor:pointer;font-size:18px}
+button:hover,button:focus{background:#ffce62}
+button[lang=ar]{font:23px "El Ostaa"}
+textarea{width:100%;padding:0 18px;border:1px solid #ae936e;border-radius:9px;background:#fffaf1;font:29px/1.75 "El Ostaa",sans-serif;resize:vertical;margin:13px 0;min-height:55px}
+label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+input[type=checkbox]{width:18px;height:18px}
+#marks{display:flex;flex-wrap:wrap;gap:6px}
+#marks button{font-size:21px;padding:3px 10px;background:#fff8e8}
+#marks button:hover{background:#ffce62}
+section{margin:18px 0;justify-content:space-between}
+article{background:#073749;color:#ffedc5;border:2px solid #073749;border-radius:18px;outline:2px solid #eca93a;outline-offset:-10px;padding:22px}
+h2{font:700 14px monospace;letter-spacing:1px;text-transform:uppercase;margin:0;color:#ad351a}
+article h2{color:#ffbd4a}
+#sign{border-color:#ad351a;color:#932d14}
+#sign[aria-pressed=true]{background:#ffce62}
+[lang=ar]{font-kerning:normal;letter-spacing:normal}
+output{display:block;text-align:center;font-size:var(--sz,80px);line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.8em;padding:.12em 0}
+small{font-size:13px}
+a{color:inherit}
+
+</style>
+<header><h1>EL OSTAA / 1.005</h1><span lang="ar" dir="rtl">خَطّ الْأُسْطَى</span></header>
+<nav id="samples" aria-label="Samples"><button type="button" id="sign" lang="ar" dir="rtl" aria-pressed="false" title="Original workshop sign">الخطة ب · اليافطة الأصلية</button></nav>
+<textarea aria-label="Type Arabic here" rows="1" spellcheck="false" id="entry" lang="ar" dir="rtl">الشعب يريد الكلام الكبير</textarea>
+<nav><small>Insert a mark at the cursor</small><div id="marks"></div><button type="button" id="clear">Remove marks</button></nav>
+<section><label>Size <input type="range" min="30" max="145" id="scale" value="78"></label><label><input type="checkbox" id="paint" checked>Workshop colors</label></section>
+<article><h2 id="caption">El Ostaa · 1.005</h2><output id="own" dir="rtl" lang="ar"></output></article>
+<br>
+<small>Choose a sample or type your own text. This page works offline.</small>
+<p>El Ostaa by Ahmed Farghal · <a href="OFL.txt">SIL Open Font License 1.1</a></p>
+<script>
+const el = id => document.getElementById(id)
+const field = el("entry")
+let sign = false
+function refresh(){
+ document.body.style.setProperty("--sz",el("scale").value+"px")
+ el("sign").setAttribute("aria-pressed", String(sign))
+ el("caption").textContent = sign ? "El Ostaa · Original workshop sign" : "El Ostaa · 1.005"
+ el("own").style.fontFamily=el("paint").checked? '"El Ostaa Color", "El Ostaa", sans-serif' : '"El Ostaa", sans-serif'
+ el("own").style.fontFeatureSettings = sign ? '"ss01" 1' : "normal"
+ for(const out of document.querySelectorAll("output"))out.textContent=field.value
+}
+function sample(text, original = false){
+ field.value = text
+ sign = original
+ refresh()
+}
+el("sign").onclick = () => sample("الخطة ب", true)
+field.addEventListener("input", () => { sign = false })
+function button(parent,label,title,fn){const b=document.createElement("button");b.textContent=label;b.title=title;b.setAttribute("aria-label",title);b.lang="ar";b.dir="rtl";b.onclick=fn;el(parent).appendChild(b)}
+for(const s of ["الشعب يريد الكلام الكبير","يا حلاوه يا ولاد","ورشة حروف ريشة","وردة زينة إزاز","وِلَاد رَمْل حُرُوف","خَطّ الْأُسْطَى","نَجَّار","ف   ـف   خَفِيف   رَفّ","س ش ص ض","شَمْس نَقْش مِقَصّ مِقْبَض","هنا بنغلط بنفسنا","مُبَرْمِج حَالِيًّا، نَجَّار مُسْتَقْبَلًا"])button("samples",s,s,()=>sample(s))
+const labels=["Fathatan","Dammatan","Kasratan","Fatha","Damma","Kasra","Shadda","Sukun","Maddah","Hamza above","Hamza below","Dagger alef"]
+Array.from("ًٌٍَُِّْٰٕٓٔ").forEach((m,i)=>button("marks","◌"+m,labels[i],()=>{sign=false;field.setRangeText(m,field.selectionStart,field.selectionEnd,"end");field.focus();refresh()}))
+el("clear").onclick=()=>{sample(field.value.replace(/[ً-ٰٟ]/gu,""))}
+document.addEventListener("input",refresh);refresh()
+</script></html>

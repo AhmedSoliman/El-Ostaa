@@ -1,0 +1,54 @@
+# Contributing to El Ostaa
+
+Arabic and English reports are welcome. The best starting point is a short phrase we can paste into the tester.
+
+## Report a problem
+
+Include the exact text with vowel marks, a screenshot, the font version, app, operating system and size. Mention whether Workshop colors was on and which sample you chose. For a broken join, include the whole word so we can see which forms the app chose.
+
+## Build and test
+
+Use Python 3.13 and put HarfBuzz’s `hb-shape` on your PATH. On macOS, [Homebrew’s HarfBuzz package](https://formulae.brew.sh/formula/harfbuzz) provides the utilities via `brew install harfbuzz`. Check with `hb-shape --version`. The optional image proof uses `hb-view`. Run these commands from the project root in a POSIX shell.
+
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python sources/build.py
+python sources/check.py
+python sources/check_spacing.py
+python sources/check_color.py
+python sources/check_webfonts.py
+```
+
+The build writes both TTFs to `fonts/` and the complete WOFF2 and WOFF versions to `fonts/web/`. To regenerate only the web files from the current TTFs, run `python sources/webfonts.py`. The web test decodes each file, checks the font tables and compares HarfBuzz shaping with kerning on, kerning off and the wordmark enabled. Keep [the stylesheet](fonts/web/el-ostaa.css) beside the four web fonts. The checks use assertions, so leave Python optimization off. No installed copy of El Ostaa or other typeface is required.
+
+- [build.py](sources/build.py) contains the drawings, joining forms, mark anchors, ligatures, color layers and OpenType tables. The drawing grid has a downward y-axis. One drawing unit becomes five font units on a 1,700-unit em. Joining strokes span y = −50 to 0.
+- [sign.json](sources/sign.json) contains the six original SVG paths in drawing order. The last two are the gold ب and its dot.
+- [spacing.py](sources/spacing.py) derives pair adjustments from the outlines. Keep changes away from joined advances.
+- [check.py](sources/check.py) tests shapes, marks and the earlier tooth and bowl fixes. [check_spacing.py](sources/check_spacing.py) compares both fonts and checks pair positions. [check_color.py](sources/check_color.py) inspects the compiled color layers on both sides of a join.
+
+## Review a change
+
+Open `index.html` and try **يا حلاوه يا ولاد**, **نَجَّار** and **الشعب يريد الكلام الكبير** at several sizes. Check both fonts. Choose **الخطة ب · اليافطة الأصلية** to see the wordmark, then edit it to check regular shaping. The spacing test compares kerning on and off. For a larger proof run the following command.
+
+```sh
+hb-view --font-size=90 --margin=24 --background=073749 --text-file=sources/test.txt fonts/ElOstaaColor-Regular.ttf -o proof.png
+```
+
+Include the smallest example that showed the problem and a before-and-after proof in your pull request. Add a regression check when practical. Please contribute only work you can share under the [project license](OFL.txt), and describe the origin of any new artwork.
+
+## Export welded outlines
+
+The font leaves adjacent glyphs separate so they can be typeset. Cutting those objects individually would put a toolpath across each connection. The [exporter](sources/weld.py) shapes one right-to-left Arabic line with HarfBuzz and applies Boolean Union to the positioned monochrome glyphs. It preserves curves, counters and detached components as closed subpaths of a compound SVG path. Set digits, mixed-direction text and multiple lines separately.
+
+With the build environment above, run either command. Supply a fresh output filename and set the width of the ink in millimetres.
+
+```sh
+python sources/weld.py "الشعب يريد الكلام الكبير" my-proof.svg --width-mm 300
+python sources/weld.py "الخطة ب" my-sign.svg --width-mm 240 --ss01
+```
+
+![Wireframe of the welded phrase showing the open counters and no cross cuts at joins](docs/Outline.png)
+
+The [proof](examples/Joins.svg), [original wordmark](examples/Plan-B.svg) and [punchline](examples/Punchline.svg) examples are each 300 mm wide for inspection. They contain geometry only. Check the import scale, counters, loose dots, minimum feature size and toolpath preview. Choose kerf compensation, bridges or mounting for the intended material and process. No cutter settings are included.

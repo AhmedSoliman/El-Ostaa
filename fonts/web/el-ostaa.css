@@ -1,0 +1,18 @@
+/* El Ostaa by Ahmed Farghal · SIL Open Font License 1.1 */
+@font-face {
+  font-family: "El Ostaa";
+  src: url("./ElOstaa-Regular.woff2") format("woff2"),
+       url("./ElOstaa-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "El Ostaa Color";
+  src: url("./ElOstaaColor-Regular.woff2") format("woff2"),
+       url("./ElOstaaColor-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
