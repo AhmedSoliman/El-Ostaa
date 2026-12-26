@@ -1,11 +1,11 @@
 # El Ostaa · خط الأسطى
 
 **An Egyptian Arabic display typeface for signs, posters and workshop jokes.**<br>
-خط عربي لليافطات والعناوين، بدأ بهزار بين البرمجة والنجارة.
+<span dir="rtl">خط عربي لليافطات والعناوين، بدأ بهزار بين البرمجة والنجارة.</span>
 
 ## [▶ Try El Ostaa in your browser](https://ahmedsoliman.github.io/El-Ostaa/index.html)
 
-[بالمصري](README.ar.md) · [Download fonts](#download-fonts) · [Design story](docs/DESIGN.md) · [Contribute](CONTRIBUTING.md)
+[Download fonts](#download-fonts) · [Design story](docs/DESIGN.md) · [Contribute](CONTRIBUTING.md) · [بالمصري](README.ar.md)
 
 <p align="center">
   <a href="https://ahmedsoliman.github.io/El-Ostaa/index.html"><img src="docs/Plan-B-Workshop.png" width="640" alt="الخطة ب — The workshop sign with a dial between a hand plane and a computer. Programmer today, carpenter tomorrow."></a>
@@ -13,8 +13,8 @@
 
 The first commission was a sign for a software engineer’s woodworking shop. If AI ever took the day job, there was always **[الخطة ب](docs/Plan-B.png)**.
 
-> مبرمج حاليا، نجار مستقبلا<br>
-> Programmer today, carpenter tomorrow.
+> Programmer today, carpenter tomorrow.<br>
+> <span dir="rtl">مبرمج حاليا، نجار مستقبلا</span>
 
 The gold ب on that sign gave the alphabet its broad bowl. [Read how six paths became a typeface](docs/DESIGN.md).
 
@@ -27,11 +27,11 @@ The gold ب on that sign gave the alphabet its broad bowl. [Read how six paths b
 
 [Web stylesheet](fonts/web/el-ostaa.css) · [Download the project ZIP](https://github.com/AhmedSoliman/El-Ostaa/archive/refs/heads/main.zip)
 
-**Try offline** · Extract the ZIP and open [`index.html`](index.html) in a browser. Keep the `fonts/` folder beside it. The online demo uses GitHub Pages.
+**Try offline** · Extract the ZIP and open [`index.html`](index.html) in a browser. Keep the `fonts/` and `export/` folders beside it. The online demo uses GitHub Pages.
 
 Open either TTF in your system’s font installer. Set text right to left, use zero tracking and allow space above and below for stacked marks. The color font uses COLR/CPAL v0. If your app shows a single color, check the result in the tester.
 
-Choose **الخطة ب · اليافطة الأصلية** to see the original sign. Editing the sample returns to regular lettering. In a design app, type **الخطة ب** without vowel marks and enable stylistic set 01 (`ss01`). If your app lacks stylistic sets, the complete wordmark is also at U+E000 and the word الخطة at U+E001. These private characters require El Ostaa.
+Open **Samples** and choose **الخطة ب · اليافطة الأصلية** to see the original sign. Editing the sample returns to regular lettering. In a design app, type **الخطة ب** without vowel marks and enable stylistic set 01 (`ss01`). If your app lacks stylistic sets, the complete wordmark is also at U+E000 and the word الخطة at U+E001. These private characters require El Ostaa.
 
 ## Type specimen
 
@@ -70,13 +70,21 @@ Remove `paint` for one ink color. The cream text color keeps the wording legible
 
 **Weld before cutting.** Connected letters overlap slightly so they look seamless on screen. If the machine follows every glyph separately, it can cut through the middle of the stroke.
 
+### Export directly from the tester
+
+1. Open [the tester](index.html) and enter one line of Arabic. For the original wordmark, open **Samples** and choose **الخطة ب · اليافطة الأصلية**.
+2. Set **Width** in millimetres. The **Live cut preview** below the lettering updates automatically as you type. It shows the welded paths, dimensions and number of closed contours. **Display size** only changes the lettering on screen.
+3. Select **Download welded SVG**. The download uses the monochrome outlines even with Workshop colors on. It works offline without Python. Check the scale, loose dots and inner counters in your cutting software before setting tool compensation.
+
+### In a design app
+
 1. Set the text in **El Ostaa Regular**. Finish editing and spacing before converting to outlines.
 2. Select the outlined letters and apply **Boolean Union** to merge overlaps. Grouping alone leaves the internal edges in place.
 3. Inspect the toolpath in outline view. Check for cross cuts, open counters, detached dots and marks. Verify the size and any bridges or kerf compensation for your process.
 
 ![Welded outlines of الشعب يريد الكلام الكبير with no internal cuts at the joins](docs/Outline.png)
 
-For a ready-made example, open the [welded phrase](examples/Joins.svg) or [Plan B sign](examples/Plan-B.svg). Both are 300 mm wide, with no machine settings. To make your own, follow the [setup instructions](CONTRIBUTING.md#build-and-test) and run this from the project root with a fresh filename.
+For a ready-made example, open the [welded phrase](examples/Joins.svg) or [Plan B sign](examples/Plan-B.svg). Both are 300 mm wide, with no machine settings. To export from Python instead, follow the [setup instructions](CONTRIBUTING.md#build-and-test) and run this from the project root with a fresh filename.
 
 ```sh
 python sources/weld.py "يا حلاوه يا ولاد" my-sign.svg --width-mm 300
@@ -86,6 +94,6 @@ The [exporter](CONTRIBUTING.md#export-welded-outlines) accepts one right-to-left
 
 ## License and credits
 
-The two fonts, their source, build and test scripts, tester and accompanying project documentation including specimens are released together as Font Software under the [SIL Open Font License 1.1](OFL.txt). No Reserved Font Names are declared. You can use the fonts on signs you sell. When redistributing the fonts, include the copyright notice and license. See [SIL’s FAQ](https://openfontlicense.org/ofl-faq/) for examples.
+The two fonts, their source, build and test scripts, tester and accompanying project documentation including specimens are released together as Font Software under the [SIL Open Font License 1.1](OFL.txt). The bundled HarfBuzz and PathKit libraries retain their [own licenses](export/LICENSES.txt). No Reserved Font Names are declared. You can use the fonts on signs you sell. When redistributing the fonts, include the copyright notice and license. See [SIL’s FAQ](https://openfontlicense.org/ofl-faq/) for examples.
 
 **Ahmed Farghal** is the project author. He wrote the brief and Egyptian wording, directed the design and reviewed the letterforms. OpenAI tools assisted with the initial concept image, drawing the outlines in code, building the fonts, testing and writing. [Design notes and references](docs/DESIGN.md) describe the process. The build uses FontTools and skia-pathops. Tests use HarfBuzz.

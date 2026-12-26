@@ -53,16 +53,32 @@ python sources/weld.py "الخطة ب" my-sign.svg --width-mm 240 --ss01
 
 The [proof](examples/Joins.svg), [original wordmark](examples/Plan-B.svg) and [punchline](examples/Punchline.svg) examples are each 300 mm wide for inspection. They contain geometry only. Check the import scale, counters, loose dots, minimum feature size and toolpath preview. Choose kerf compensation, bridges or mounting for the intended material and process. No cutter settings are included.
 
+## Browser SVG export
+
+Open `index.html` with the `fonts/` and `export/` directories beside it. The live cut preview updates when you edit the text or select the original wordmark. Changing the width rescales the SVG without welding the paths again. **Download welded SVG** downloads the same paths shown in the preview. A local worker shapes the monochrome TTF with HarfBuzz and combines the quadratic outlines with PathKit. It keeps the original wordmark when selected. No text leaves the page.
+
+The web build embeds the TTF in `export/font.js` so local files need no fetch request. Keep this file in sync by running `python sources/webfonts.py` after changing a TTF. The tester loads the exporter on startup. Sites using only the typeface still need just the web fonts, CSS and font license.
+
+Run `python sources/check_browser_weld.py` with Node.js 22+ on PATH. It compares the browser engine with Python for dimensions, closed contours and both SVG fill rules. Test offline too. Check that outlines appear on load, rapid edits replace the preview and invalid input clears the old download.
+
+The bundled [third-party libraries](export/LICENSES.txt) are already included. Only to regenerate `export/libraries.js` and its license notices, run these commands from the root.
+
+```sh
+deps=$(mktemp -d)
+npm install --prefix "$deps" --ignore-scripts --no-audit --no-fund harfbuzzjs@1.6.4 pathkit-wasm@1.0.0
+python sources/bundle_weld.py "$deps/node_modules"
+```
+
 ## Automated builds and releases
 
-[El Ostaa fonts](https://github.com/AhmedSoliman/El-Ostaa/actions/workflows/fonts.yml) builds both desktop fonts and all four web fonts on every pull request, push to `main` and manual run. It checks Arabic shaping, spacing, color joins, welding and web font round trips. The build job has read-only repository access. Download **el-ostaa-packages** from the workflow run to inspect the result.
+[El Ostaa fonts](https://github.com/AhmedSoliman/El-Ostaa/actions/workflows/fonts.yml) builds both desktop fonts and all four web fonts on every pull request, push to `main` and manual run. It checks Arabic shaping, spacing, color joins, welding and web font round trips. It also compares the browser exporter to the Python exporter. The build job has read-only repository access. Download **el-ostaa-packages** from the workflow run to inspect the result.
 
 After a local build and the checks above, run `python sources/package_release.py`. The `dist/` folder contains three ZIPs and `SHA256SUMS`. Each ZIP includes the license.
 
 | ZIP suffix | Contents |
 | --- | --- |
 | `desktop` | The two installable TTFs |
-| `web` | The demo, stylesheet and WOFF2 and WOFF files |
+| `web` | The demo, offline exporter, stylesheet and WOFF2 and WOFF files |
 | `release` | Both sets of fonts, the demo, source, documentation and examples |
 
 ### Prepare a draft release

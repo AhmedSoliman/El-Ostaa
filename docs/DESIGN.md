@@ -4,8 +4,8 @@
 
 A computer on the right, a hand plane on the left, and a dial between them. Turn the knob and a software engineer has a second career.
 
-**مبرمج حاليا، نجار مستقبلا**<br>
-*Programmer today, carpenter tomorrow.*
+*Programmer today, carpenter tomorrow.*<br>
+<strong dir="rtl">مبرمج حاليا، نجار مستقبلا</strong>
 
 The joke was meant for the wall of a woodworking shop. If AI took over the programming, there would still be wood to plane. The part of the proposed sign that kept drawing attention was the headline, **الخطة ب**. Could the same letters say something else?
 
@@ -54,7 +54,7 @@ The lower edge of ف had a small second bump where the bowl approached the head.
 
 ### 1.003 · Read the space after و
 
-**يا حلاوه يا ولاد** was the test that caught it. The tail of و reaches under empty space. Measuring only the outermost point made the gap above it look like a word break. ر and ز posed a similar problem. The spacing code samples contours in horizontal bands and adjusts pairs across breaks in joining. It leaves connecting strokes in place and protects the room needed for a kasra below.
+The test phrase **يا حلاوه يا ولاد** revealed a gap after و. The tail of و reaches under empty space. Measuring only the outermost point made the gap above it look like a word break. ر and ز posed a similar problem. The spacing code samples contours in horizontal bands and adjusts pairs across breaks in joining. It leaves connecting strokes in place and protects the room needed for a kasra below.
 
 ![The phrase يا حلاوه يا ولاد and four shorter examples before and after optical spacing](Spacing.png)
 

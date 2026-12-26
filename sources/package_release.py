@@ -38,7 +38,16 @@ def package(tag=None):
         raise ValueError("Update the version in index.html before packaging")
 
     # Keep the demo's relative paths intact. Exclude caches and local output.
-    web = ["index.html", "fonts/web/el-ostaa.css", *WEB]
+    web = [
+        "index.html",
+        "fonts/web/el-ostaa.css",
+        *WEB,
+        "export/panel.js",
+        "export/weld.js",
+        "export/font.js",
+        "export/libraries.js",
+        "export/LICENSES.txt",
+    ]
     project = [
         "README.md",
         "README.ar.md",
@@ -46,6 +55,7 @@ def package(tag=None):
         "requirements.txt",
         "sources/sign.json",
         "sources/test.txt",
+        "sources/HarfBuzz-COPYING.txt",
         "docs/DESIGN.md",
     ]
     for pattern in ("sources/*.py", "docs/*.png", "examples/*.svg"):

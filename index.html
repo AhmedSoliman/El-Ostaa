@@ -1,54 +1,228 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Ostaa • خط الأسطى</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Ostaa • خط الأسطى</title>
 <link rel="stylesheet" href="fonts/web/el-ostaa.css">
 <style>
 *{box-sizing:border-box}
-body{background:#fdf0d8;color:#093547;margin:0 auto;padding:3.5vw;max-width:1240px;font:16px system-ui,sans-serif}
-header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header{justify-content:space-between;border-bottom:2px solid;padding-bottom:18px;margin-bottom:20px}
-h1{margin:0;font:700 20px monospace;letter-spacing:2px}
-header span{font:36px "El Ostaa"}
-input,button,textarea{accent-color:#aa3516;color:inherit}
-button{border:1px solid #ac9878;border-radius:6px;background:transparent;padding:5px 12px;cursor:pointer;font-size:18px}
-button:hover,button:focus{background:#ffce62}
-button[lang=ar]{font:23px "El Ostaa"}
-textarea{width:100%;padding:0 18px;border:1px solid #ae936e;border-radius:9px;background:#fffaf1;font:29px/1.75 "El Ostaa",sans-serif;resize:vertical;margin:13px 0;min-height:55px}
-label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
-input[type=checkbox]{width:18px;height:18px}
-#marks{display:flex;flex-wrap:wrap;gap:6px}
-#marks button{font-size:21px;padding:3px 10px;background:#fff8e8}
-#marks button:hover{background:#ffce62}
-section{margin:18px 0;justify-content:space-between}
-article{background:#073749;color:#ffedc5;border:2px solid #073749;border-radius:18px;outline:2px solid #eca93a;outline-offset:-10px;padding:22px}
-h2{font:700 14px monospace;letter-spacing:1px;text-transform:uppercase;margin:0;color:#ad351a}
-article h2{color:#ffbd4a}
-#sign{border-color:#ad351a;color:#932d14}
-#sign[aria-pressed=true]{background:#ffce62}
+:root{--ink:#073749;--rust:#a43216;--gold:#ffba37;--line:#cdb998;--paper:#fffaf0}
+body{background:#fcf0db;color:var(--ink);margin:0 auto;padding:0 4vw 18px;max-width:1240px;font:14px/1.45 system-ui,sans-serif}
+header,footer,.bar,.tools,.controls,label,h1,#save{display:flex;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header{padding:14px 0 12px;border-bottom:2px solid;margin-bottom:20px}
+h1,h2{margin:0;font:bold 18px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase}
+header span{font:36px/1.25 "El Ostaa"}
 [lang=ar]{font-kerning:normal;letter-spacing:normal}
-output{display:block;text-align:center;font-size:var(--sz,80px);line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.8em;padding:.12em 0}
+a,input,textarea,button{color:inherit;accent-color:var(--rust)}
+button,input{font:inherit}
+button{border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;padding:8px 12px}
+button:hover,button[aria-expanded=true],#samples button[aria-pressed=true]{background:#fbe1ad}
+:focus-visible{outline:3px solid #167190;outline-offset:2px}
+.editor{border:1px solid #b59b74;border-radius:10px;background:var(--paper);margin-bottom:16px}
+.tools{padding:6px 8px;gap:4px}
+.tools button{white-space:nowrap}
+.tools button::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
+.tools button[aria-expanded=true]::after{transform:rotate(225deg)}
+textarea{width:100%;min-width:0;display:block;resize:none;min-height:54px;border:none;border-inline-end:1px solid var(--line);background:transparent;padding:0 16px;font:30px/1.8 "El Ostaa",sans-serif;border-radius:0 10px 10px 0}
+textarea:focus{outline:2px solid #167190;outline-offset:-2px}
+.drawer{border-top:1px solid var(--line);padding:12px}
+#samples,#marks{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.drawer button{border-color:var(--line)}
+button[lang=ar]{font:23px/1.5 "El Ostaa";padding:3px 10px}
+#sign{color:var(--rust);border-color:var(--rust)}
+#marks{margin-top:8px}
+#marks button{min-width:38px}
+#clear{margin-left:auto}
+article{background:var(--ink);color:#ffedc5;border-radius:18px;outline:2px solid var(--gold);outline-offset:-9px;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:24px 26px;min-height:clamp(156px,18vw,224px)}
+.star{width:clamp(18px,2.5vw,30px);color:var(--gold)}
+output{display:block;text-align:center;font-size:var(--sz,90px);line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.settings{padding:12px 0 18px}
+label{gap:8px;font-weight:550;white-space:nowrap}
+input{margin:0;cursor:pointer}
+#scale{width:clamp(90px,15vw,184px)}
+#paint{width:17px;height:17px}
+#pixels{font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums;min-width:6ch}
+#weld{border-block:1px solid var(--line);padding:18px 0}
+h2{font-size:14px;letter-spacing:1.3px;color:var(--rust)}
+#export-message{font-size:13px;font-variant-numeric:tabular-nums}
+#cut-preview{background:radial-gradient(#e6dcca .7px,transparent 1px) center/18px 18px,var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0 14px;padding:18px 24px;position:relative}
+#cut-preview svg{width:100%;height:clamp(100px,12vw,152px);display:block;overflow:visible}
+#cut-issue{position:absolute;inset:0;align-content:center;text-align:center;color:var(--rust);font-weight:600;padding:8px}
+#mm{border:1px solid #b59b74;border-radius:6px;background:var(--paper);width:94px;padding:8px;cursor:text;font-variant-numeric:tabular-nums}
+#save{background:var(--rust);color:white;gap:8px;padding:10px 16px}
+#save:hover{background:#82250f}
+#save:disabled{opacity:.55;cursor:default}
 small{font-size:13px}
-a{color:inherit}
-
+footer{padding-top:14px;flex-wrap:wrap;gap:6px 16px}
+footer small{font-size:12px}
+.repo-link{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;vertical-align:middle;margin-right:3px}
+footer a:hover{color:var(--rust)}
+@media(max-width:720px){
+  body{padding-inline:14px}
+  header{padding:10px 0;margin-bottom:14px}
+  header span{font-size:clamp(22px,7vw,27px)}
+  h1{font-size:clamp(12px,3.8vw,15px);letter-spacing:1.5px}
+  .editor .bar{flex-direction:column-reverse;gap:0}
+  textarea{border:none;border-radius:10px 10px 0 0;font-size:26px;min-height:48px}
+  .tools{width:100%;border-top:1px solid var(--line);padding:3px 6px}
+  .tools button{flex:1}
+  #phrases{max-height:45vh;overflow-y:auto}
+  article{padding:22px 18px;gap:6px;min-height:132px}
+  .star{width:14px}
+  .settings,.controls{font-size:13px;gap:6px;flex-wrap:wrap}
+  #pixels{display:none}
+  #scale{width:clamp(68px,22vw,135px)}
+  #weld{padding:14px 0}
+  #weld .bar{flex-wrap:wrap;gap:6px 12px}
+  #export-message{font-size:12px;min-height:1.45em;width:100%}
+  #cut-preview{padding:12px;margin:10px 0}
+  #cut-preview svg{height:90px}
+  .controls{display:contents}
+  #samples{justify-content:flex-end}
+  #mm{width:74px}
+  #save{font-size:13px;justify-content:center;padding:10px;flex:auto}
+  .controls small{order:1;width:100%;font-size:12px}
+}
 </style>
-<header><h1>EL OSTAA / 1.005</h1><span lang="ar" dir="rtl">خَطّ الْأُسْطَى</span></header>
-<nav id="samples" aria-label="Samples"><button type="button" id="sign" lang="ar" dir="rtl" aria-pressed="false" title="Original workshop sign">الخطة ب · اليافطة الأصلية</button></nav>
-<textarea aria-label="Type Arabic here" rows="1" spellcheck="false" id="entry" lang="ar" dir="rtl">الشعب يريد الكلام الكبير</textarea>
-<nav><small>Insert a mark at the cursor</small><div id="marks"></div><button type="button" id="clear">Remove marks</button></nav>
-<section><label>Size <input type="range" min="30" max="145" id="scale" value="78"></label><label><input type="checkbox" id="paint" checked>Workshop colors</label></section>
-<article><h2 id="caption">El Ostaa · 1.005</h2><output id="own" dir="rtl" lang="ar"></output></article>
-<br>
-<small>Choose a sample or type your own text. This page works offline.</small>
-<p>El Ostaa by Ahmed Farghal · <bdi lang="ar" dir="rtl">صاحب مشروع الخط أحمد فرغل</bdi> · <a href="OFL.txt">SIL Open Font License 1.1</a></p>
+<header>
+  <h1>EL OSTAA / 1.005</h1>
+  <span lang="ar" dir="rtl">خَطّ الْأُسْطَى</span>
+</header>
+<main>
+  <div class="editor">
+    <div class="bar">
+      <div class="tools">
+        <button aria-controls="phrases" aria-expanded="false">Samples</button>
+        <button aria-controls="vowels" aria-expanded="false">Tashkeel</button>
+      </div>
+      <textarea aria-label="Type Arabic here" placeholder="اكتب هنا" rows="1" spellcheck="false" id="entry" lang="ar" dir="rtl">الشعب يريد الكلام الكبير</textarea>
+    </div>
+    <div class="drawer" id="phrases" hidden>
+      <nav id="samples" aria-label="Samples"><button type="button" id="sign" lang="ar" dir="rtl" aria-pressed="false" title="Original workshop sign">الخطة ب · اليافطة الأصلية</button></nav>
+    </div>
+    <div class="drawer" id="vowels" hidden>
+      <small>Insert a mark at the cursor</small>
+      <div id="marks"></div>
+    </div>
+  </div>
+  <article aria-label="Lettering preview">
+    <svg class="star" aria-hidden="true" viewBox="0 0 40 48"><path id="spark" fill="currentColor" d="M20 0C22 18 24 21 40 24C24 27 22 30 20 48C18 30 16 27 0 24C16 21 18 18 20 0Z"/></svg>
+    <output id="own" dir="rtl" lang="ar"></output>
+    <svg class="star" aria-hidden="true" viewBox="0 0 40 48"><use href="#spark"/></svg>
+  </article>
+  <div class="bar settings">
+    <label>Display size <input type="range" min="24" max="145" id="scale" value="96"><span id="pixels"></span></label>
+    <label><input type="checkbox" id="paint" checked>Workshop colors</label>
+  </div>
+  <form id="weld">
+    <div class="bar">
+      <h2>Live cut preview</h2>
+      <div id="export-message" role="status"></div>
+    </div>
+    <div id="cut-preview">
+      <svg role="img" aria-label="Welded cutting paths"><path fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+      <div id="cut-issue" role="status"></div>
+    </div>
+    <div class="bar">
+      <div class="controls">
+        <label>Width <input id="mm" type="number" required min="0.01" step="any" value="300" aria-label="Width in millimetres"> mm</label>
+        <small>Monochrome · No shadow or kerf offset</small>
+      </div>
+      <button type="submit" id="save">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1V11M4 7L8 11L12 7M1 11V15H15V11"/></svg>
+        Download welded SVG
+      </button>
+    </div>
+  </form>
+</main>
+<footer>
+  <!-- GitHub mark from https://github.com/primer/octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <small><a class="repo-link" href="https://github.com/AhmedSoliman/El-Ostaa" title="View El Ostaa on GitHub" aria-label="View El Ostaa on GitHub"><svg fill="currentColor" version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-mark-github" aria-hidden="true" data-component="Octicon"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></svg></a>El Ostaa by <a href="https://asoli.dev">Ahmed Farghal</a> · <a href="OFL.txt">OFL 1.1</a> · <a href="export/LICENSES.txt">Exporter credits</a></small>
+  <small>Works offline. Text stays in your browser.</small>
+</footer>
 <script>
 const el = id => document.getElementById(id)
 const field = el("entry")
+const tools = document.querySelectorAll(".tools button")
+function openDrawer(active) {
+  for (const tool of tools) {
+    const expanded = tool === active
+    el(tool.getAttribute("aria-controls")).hidden = !expanded
+    tool.setAttribute("aria-expanded", String(expanded))
+  }
+}
+for (const tool of tools) {
+  tool.onclick = () => openDrawer(tool.getAttribute("aria-expanded") === "true" ? null : tool)
+}
+document.querySelector(".editor").addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const active = document.querySelector('.tools button[aria-expanded="true"]')
+    openDrawer(null)
+    active?.focus()
+  }
+})
+el("samples").addEventListener("click", event => {
+  if (event.target.closest("button")) {
+    openDrawer(null)
+    tools[0].focus({preventScroll:true})
+  }
+})
+// Fit the first line and samples until the reader chooses a display size.
+let autoSize = true
+function fitLettering() {
+  if (!autoSize) return
+  const text = el("own")
+  text.style.whiteSpace = "pre"
+  text.style.fontSize = "96px"
+  el("scale").value = Math.floor(96 * text.clientWidth / text.scrollWidth)
+  text.style.whiteSpace = text.style.fontSize = ""
+  setSize()
+}
+function setSize() {
+  const size = el("scale").value
+  document.body.style.setProperty("--sz", size + "px")
+  el("pixels").textContent = size + " px"
+  el("scale").setAttribute("aria-valuetext", size + " pixels")
+}
+el("scale").oninput = () => { autoSize = false; setSize() }
+window.addEventListener("resize", fitLettering)
+document.fonts.ready.then(fitLettering)
 let sign = false
+let previousText, previousSign
 function refresh(){
- document.body.style.setProperty("--sz",el("scale").value+"px")
  el("sign").setAttribute("aria-pressed", String(sign))
- el("caption").textContent = sign ? "El Ostaa · Original workshop sign" : "El Ostaa · 1.005"
  el("own").style.fontFamily=el("paint").checked? '"El Ostaa Color", "El Ostaa", sans-serif' : '"El Ostaa", sans-serif'
  el("own").style.fontFeatureSettings = sign ? '"ss01" 1' : "normal"
- for(const out of document.querySelectorAll("output"))out.textContent=field.value
+ el("own").textContent = field.value
+ if (field.value !== previousText || sign !== previousSign) {
+   fitLettering()
+   previousText = field.value
+   previousSign = sign
+   window.dispatchEvent(new Event("ostaa-text"))
+ }
 }
 function sample(text, original = false){
  field.value = text
@@ -57,10 +231,27 @@ function sample(text, original = false){
 }
 el("sign").onclick = () => sample("الخطة ب", true)
 field.addEventListener("input", () => { sign = false })
-function button(parent,label,title,fn){const b=document.createElement("button");b.textContent=label;b.title=title;b.setAttribute("aria-label",title);b.lang="ar";b.dir="rtl";b.onclick=fn;el(parent).appendChild(b)}
+function button(parent, label, title, fn) {
+  const b = document.createElement("button")
+  b.textContent = label
+  b.title = title
+  b.setAttribute("aria-label", title)
+  b.lang = "ar"
+  b.dir = "rtl"
+  b.onclick = fn
+  el(parent).appendChild(b)
+}
 for(const s of ["الشعب يريد الكلام الكبير","يا حلاوه يا ولاد","ورشة حروف ريشة","وردة زينة إزاز","وِلَاد رَمْل حُرُوف","خَطّ الْأُسْطَى","نَجَّار","ف   ـف   خَفِيف   رَفّ","س ش ص ض","شَمْس نَقْش مِقَصّ مِقْبَض","هنا بنغلط بنفسنا","مُبَرْمِج حَالِيًّا، نَجَّار مُسْتَقْبَلًا"])button("samples",s,s,()=>sample(s))
 const labels=["Fathatan","Dammatan","Kasratan","Fatha","Damma","Kasra","Shadda","Sukun","Maddah","Hamza above","Hamza below","Dagger alef"]
 Array.from("ًٌٍَُِّْٰٕٓٔ").forEach((m,i)=>button("marks","◌"+m,labels[i],()=>{sign=false;field.setRangeText(m,field.selectionStart,field.selectionEnd,"end");field.focus();refresh()}))
-el("clear").onclick=()=>{sample(field.value.replace(/[ً-ٰٟ]/gu,""))}
-document.addEventListener("input",refresh);refresh()
-</script></html>
+const clearMarks = document.createElement("button")
+clearMarks.id = "clear"
+clearMarks.textContent = "Remove marks"
+el("marks").append(clearMarks)
+clearMarks.onclick=()=>{sample(field.value.replace(/[ً-ٰٟ]/gu,""))}
+field.addEventListener("input", refresh)
+el("paint").addEventListener("input", refresh)
+refresh()
+</script>
+<script src="export/panel.js"></script>
+</html>

@@ -18,8 +18,11 @@ python sources/check.py
 python sources/check_spacing.py
 python sources/check_color.py
 python sources/check_webfonts.py
+python sources/check_browser_weld.py
 ```
 
 For a visual change, try **يا حلاوه يا ولاد** for kerning, **نَجَّار** for stacked marks and **الشعب يريد الكلام الكبير** for joins in `index.html`. Check both color settings at several sizes. Selecting the original **الخطة ب** sample should show the wordmark. Editing it should restore regular shaping.
 
-For changes to joins or `sources/weld.py`, follow the [welded SVG example](CONTRIBUTING.md#export-welded-outlines). Inspect the paths for interior cut lines and confirm that counters, detached dots and marks survive.
+The browser export check uses Node.js 22+ with no npm dependencies. Keep the generated `export/font.js` in sync with the monochrome TTF via `sources/webfonts.py`.
+
+For changes to joins, `export/weld.js` or `sources/weld.py`, follow the [welded SVG example](CONTRIBUTING.md#export-welded-outlines). Inspect the paths for interior cut lines and confirm that counters, detached dots and marks survive.

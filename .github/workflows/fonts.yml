@@ -35,8 +35,9 @@ jobs:
           python sources/check_spacing.py
           python sources/check_color.py
           python sources/check_webfonts.py
-      - name: Test the SVG exporter
+      - name: Compare browser and Python SVG exports
         run: |
+          python sources/check_browser_weld.py
           python sources/weld.py "الشعب يريد الكلام الكبير" "$RUNNER_TEMP/joins.svg" --width-mm 300
           python sources/weld.py "الخطة ب" "$RUNNER_TEMP/sign.svg" --width-mm 240 --ss01
       - name: Package the tested fonts
