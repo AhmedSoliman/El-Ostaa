@@ -1,0 +1,82 @@
+name: El Ostaa fonts
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test fonts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install HarfBuzz and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libharfbuzz-bin
+          python -m pip install -r requirements.txt
+      - name: Build desktop and web fonts
+        run: python sources/build.py
+      - name: Check shaping, marks, spacing, welded joins and web fonts
+        run: |
+          python sources/check.py
+          python sources/check_spacing.py
+          python sources/check_color.py
+          python sources/check_webfonts.py
+      - name: Test the SVG exporter
+        run: |
+          python sources/weld.py "الشعب يريد الكلام الكبير" "$RUNNER_TEMP/joins.svg" --width-mm 300
+          python sources/weld.py "الخطة ب" "$RUNNER_TEMP/sign.svg" --width-mm 240 --ss01
+      - name: Package the tested fonts
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python sources/package_release.py --tag "$GITHUB_REF_NAME"
+          else
+            python sources/package_release.py
+          fi
+          cd dist
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: el-ostaa-packages
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    name: Draft a GitHub release
+    if: github.event_name == 'push' && github.event.deleted == false && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: el-ostaa-packages
+          path: dist
+      - name: Verify and attach the tested archives
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "El Ostaa $GITHUB_REF_NAME" \
+            --notes "Choose desktop for installation, web for self-hosting, or release for the full project." \
+            ./*.zip SHA256SUMS

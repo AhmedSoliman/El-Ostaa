@@ -84,6 +84,6 @@ The two curves now arrive at each join with horizontal tangents. A rounded exten
 
 ## How it was made
 
-Ahmed Farghal, the project author and workshop owner, supplied the brief, wording, visual direction and critiques behind these revisions. An AI-generated concept image helped establish the sign. With OpenAI assistance the headline was redrawn as vector paths, the alphabet constructed in Python and the OpenType features and tests written around it. The historical references above give context for reading the result. The [build](../sources/build.py) takes its geometry from the project’s own paths and drawing functions.
+Project author Ahmed Farghal supplied the brief, wording, visual direction and critiques behind these revisions. An AI-generated concept image helped establish the sign. With OpenAI assistance the headline was redrawn as vector paths, the alphabet constructed in Python and the OpenType features and tests written around it. The historical references above give context for reading the result. The [build](../sources/build.py) takes its geometry from the project’s own paths and drawing functions.
 
 [Back to El Ostaa](../README.md) · [Build and contribute](../CONTRIBUTING.md)

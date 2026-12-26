@@ -3,51 +3,49 @@
 **An Egyptian Arabic display typeface for signs, posters and workshop jokes.**<br>
 خط عربي لليافطات والعناوين، بدأ بهزار بين البرمجة والنجارة.
 
-[بالمصري](README.ar.md) · [Font tester](#try-the-font) · [The story and the letterforms](docs/DESIGN.md) · [Build and contribute](CONTRIBUTING.md)
+## [▶ Try El Ostaa in your browser](https://ahmedsoliman.github.io/El-Ostaa/index.html)
 
-![El Ostaa lettering in cream, red and gold, followed by the Arabic alphabet, vowel marks, numerals and the Plan B wordmark](docs/Specimen.png)
+[بالمصري](README.ar.md) · [Download fonts](#download-fonts) · [Design story](docs/DESIGN.md) · [Contribute](CONTRIBUTING.md)
 
-The first commission was a sign for a software engineer’s woodworking shop. If AI ever took the day job, there was always **الخطة ب**.
+<p align="center">
+  <a href="https://ahmedsoliman.github.io/El-Ostaa/index.html"><img src="docs/Plan-B-Workshop.png" width="640" alt="الخطة ب — The workshop sign with a dial between a hand plane and a computer. Programmer today, carpenter tomorrow."></a>
+</p>
+
+The first commission was a sign for a software engineer’s woodworking shop. If AI ever took the day job, there was always **[الخطة ب](docs/Plan-B.png)**.
 
 > مبرمج حاليا، نجار مستقبلا<br>
 > Programmer today, carpenter tomorrow.
 
-The gold ب on that sign gave the alphabet its broad bowl. A question about the gap in **يا حلاوه يا ولاد** gave it better spacing. [Read how six paths became a typeface](docs/DESIGN.md).
+The gold ب on that sign gave the alphabet its broad bowl. [Read how six paths became a typeface](docs/DESIGN.md).
 
-## Try the font
+## Download fonts
 
-**[Try El Ostaa online](https://ahmedsoliman.github.io/El-Ostaa/)** (requires GitHub Pages) · [Download the project ZIP](https://github.com/AhmedSoliman/El-Ostaa/archive/refs/heads/main.zip)
+| Font | Desktop | Web | Best for |
+| --- | --- | --- | --- |
+| El Ostaa Regular | [TTF](fonts/ElOstaa-Regular.ttf?raw=true) | [WOFF2](fonts/web/ElOstaa-Regular.woff2?raw=true) · [WOFF](fonts/web/ElOstaa-Regular.woff?raw=true) | Single-color lettering, vinyl and cut outlines |
+| El Ostaa Color Regular | [TTF](fonts/ElOstaaColor-Regular.ttf?raw=true) | [WOFF2](fonts/web/ElOstaaColor-Regular.woff2?raw=true) · [WOFF](fonts/web/ElOstaaColor-Regular.woff?raw=true) | Cream lettering, red shadows and gold vowel marks on dark backgrounds |
 
-To try the font offline, extract the ZIP and open [`index.html`](index.html) in a browser. Keep the `fonts/` folder beside it. Choose a sample, try Workshop colors or insert a vowel mark. The tester requests the font’s built-in kerning.
+[Web stylesheet](fonts/web/el-ostaa.css) · [Download the project ZIP](https://github.com/AhmedSoliman/El-Ostaa/archive/refs/heads/main.zip)
 
-| Font | Best for |
-| --- | --- |
-| [El Ostaa Regular](fonts/ElOstaa-Regular.ttf) | A single ink color, custom palettes, vinyl and cut outlines |
-| [El Ostaa Color Regular](fonts/ElOstaaColor-Regular.ttf) | Cream lettering with a red shadow and gold vowel marks on a dark background |
+**Try offline** · Extract the ZIP and open [`index.html`](index.html) in a browser. Keep the `fonts/` folder beside it. The online demo uses GitHub Pages.
 
 Open either TTF in your system’s font installer. Set text right to left, use zero tracking and allow space above and below for stacked marks. The color font uses COLR/CPAL v0. If your app shows a single color, check the result in the tester.
 
 Choose **الخطة ب · اليافطة الأصلية** to see the original sign. Editing the sample returns to regular lettering. In a design app, type **الخطة ب** without vowel marks and enable stylistic set 01 (`ss01`). If your app lacks stylistic sets, the complete wordmark is also at U+E000 and the word الخطة at U+E001. These private characters require El Ostaa.
 
-## Kerning
+## Type specimen
 
-Look at the gap after **و** in **ولاد**. The tail curls under the next letter. Kerning brings the next letter closer where the shapes allow it. Tracking changes spacing across the whole selection. Leave tracking at zero so connected strokes stay together.
-
-![The same phrase with kerning off above and on below. Compare the space after each waw.](docs/Kerning.png)
-
-- **Web** — The [browser default](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-kerning) is `auto`. The browser decides when to apply kerning. For display text use `font-kerning: normal` to request it explicitly. Turning kerning off affects spacing. Arabic joining and mark positioning are separate features.
-- **VectorCraft** — Leave [Kerning at 0 (Auto)](https://github.com/The-Running-Dev/Vectorcraft/blob/main/docs/typography-lettering.md) and Tracking at 0. With both families in VectorCraft 0.27.0, the default widths for six Arabic phrases matched HarfBuzz with kerning enabled.
+![El Ostaa lettering in cream, red and gold, followed by the Arabic alphabet, vowel marks, numerals and the Plan B wordmark](docs/Specimen.png)
 
 ## Use on a website
 
-Copy [fonts/web](fonts/web) as a folder and keep [OFL.txt](OFL.txt) with the distributed fonts. The [stylesheet](fonts/web/el-ostaa.css) tries WOFF2 first and WOFF second. Its URLs are relative to the CSS file. These files contain the complete font, including kerning, tashkeel and the optional wordmark.
+Copy [fonts/web](fonts/web) as a folder and keep [OFL.txt](OFL.txt) with the distributed fonts. The [stylesheet](fonts/web/el-ostaa.css) tries WOFF2 first and WOFF second. Its URLs are relative to the CSS file. These files contain the complete font, including tashkeel and the optional wordmark.
 
 ```html
 <link rel="stylesheet" href="fonts/web/el-ostaa.css">
 <style>
   .sign {
     font: 400 4rem/1.8 "El Ostaa", sans-serif;
-    font-kerning: normal;
     letter-spacing: normal;
   }
   .paint {

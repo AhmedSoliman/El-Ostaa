@@ -20,5 +20,6 @@ __MACOSX/
 /my-proof.svg
 /my-sign.svg
 /El-Ostaa-*.zip
+/dist/
 
 # Keep the desktop and web fonts, specimens and welded examples in Git.

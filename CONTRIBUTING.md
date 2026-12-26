@@ -52,3 +52,23 @@ python sources/weld.py "الخطة ب" my-sign.svg --width-mm 240 --ss01
 ![Wireframe of the welded phrase showing the open counters and no cross cuts at joins](docs/Outline.png)
 
 The [proof](examples/Joins.svg), [original wordmark](examples/Plan-B.svg) and [punchline](examples/Punchline.svg) examples are each 300 mm wide for inspection. They contain geometry only. Check the import scale, counters, loose dots, minimum feature size and toolpath preview. Choose kerf compensation, bridges or mounting for the intended material and process. No cutter settings are included.
+
+## Automated builds and releases
+
+[El Ostaa fonts](https://github.com/AhmedSoliman/El-Ostaa/actions/workflows/fonts.yml) builds both desktop fonts and all four web fonts on every pull request, push to `main` and manual run. It checks Arabic shaping, spacing, color joins, welding and web font round trips. The build job has read-only repository access. Download **el-ostaa-packages** from the workflow run to inspect the result.
+
+After a local build and the checks above, run `python sources/package_release.py`. The `dist/` folder contains three ZIPs and `SHA256SUMS`. Each ZIP includes the license.
+
+| ZIP suffix | Contents |
+| --- | --- |
+| `desktop` | The two installable TTFs |
+| `web` | The demo, stylesheet and WOFF2 and WOFF files |
+| `release` | Both sets of fonts, the demo, source, documentation and examples |
+
+### Prepare a draft release
+
+1. Check that `VERSION` in `sources/build.py` and the version labels in `index.html` agree. Rebuild and review the six font files, then include any updates in the release commit.
+2. After the reviewed commit is on GitHub, push a tag that matches the font version. For example, version `1.005` uses `v1.005`. To check the match locally, run `python sources/package_release.py --tag v1.005`.
+3. A matching tag push runs the build and enables a separate job with permission to create a draft. That job verifies the checksums and attaches the tested packages. Review the draft, write the release notes and publish it when ready.
+
+A pull request, a push to `main` or a manual run never creates a release. A mismatched tag fails packaging.
