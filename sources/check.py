@@ -6,7 +6,7 @@ import json
 import collections
 from build import FONT_DIR, G, S, marks, move, sk
 
-abc = "ءآأؤإئابتةثجحخدذرزسشصضطظعغفقكلمنهوىي"
+abc = "ٮٯٹڈڑڡںھہےݣءآأؤإئابتةثجحخدذرزسشصضطظعغفقكلمنهوىي"
 dia = ["َ", "ُ", "ِ", "ْ", "ً", "ٌ", "ٍ", "َّ", "ُّ", "ِّ", "ًّ", "ٌّ", "ٍّ", "ّ", "ٰ"]
 
 
@@ -78,8 +78,8 @@ def check():
     ]
     prev = None
     for font in (
-        FONT_DIR / "ElOstaa-Regular.ttf",
-        FONT_DIR / "ElOstaaColor-Regular.ttf",
+        FONT_DIR / "elostaa" / "ElOstaa-Regular.ttf",
+        FONT_DIR / "elostaashadow" / "ElOstaaShadow-Regular.ttf",
     ):
         rows = shape(font, cases)
         print(font, len(rows))
@@ -88,7 +88,7 @@ def check():
                 assert g["g"] != ".notdef"
                 if g["g"] in marks:
                     assert g["ax"] == 0 and g["dy"] != 0, g
-        if "Color" in font.name:
+        if "Shadow" in font.name:
             assert rows == prev
         prev = rows
     collisions = collections.Counter()

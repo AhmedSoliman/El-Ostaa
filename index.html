@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Ostaa • خط الأسطى</title>
-<link rel="stylesheet" href="fonts/web/el-ostaa.css">
+<link rel="stylesheet" href="fonts/webfonts/el-ostaa.css">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#073749;--rust:#a43216;--gold:#ffba37;--line:#cdb998;--paper:#fffaf0}
@@ -36,7 +36,7 @@ button[lang=ar]{font:23px/1.5 "El Ostaa";padding:3px 10px}
 #clear{margin-left:auto}
 article{background:var(--ink);color:#ffedc5;border-radius:18px;outline:2px solid var(--gold);outline-offset:-9px;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:24px 26px;min-height:clamp(156px,18vw,224px)}
 .star{width:clamp(18px,2.5vw,30px);color:var(--gold)}
-output{display:block;text-align:center;font-size:var(--sz,90px);line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+output{font-palette:--workshop;display:block;text-align:center;font-size:var(--sz,90px);line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
 .settings{padding:12px 0 18px}
 label{gap:8px;font-weight:550;white-space:nowrap}
 input{margin:0;cursor:pointer}
@@ -86,7 +86,7 @@ footer a:hover{color:var(--rust)}
 }
 </style>
 <header>
-  <h1>EL OSTAA / 1.005</h1>
+  <h1>EL OSTAA / 1.100</h1>
   <span lang="ar" dir="rtl">خَطّ الْأُسْطَى</span>
 </header>
 <main>
@@ -214,7 +214,7 @@ let sign = false
 let previousText, previousSign
 function refresh(){
  el("sign").setAttribute("aria-pressed", String(sign))
- el("own").style.fontFamily=el("paint").checked? '"El Ostaa Color", "El Ostaa", sans-serif' : '"El Ostaa", sans-serif'
+ el("own").style.fontFamily=el("paint").checked? '"El Ostaa Shadow", "El Ostaa", sans-serif' : '"El Ostaa", sans-serif'
  el("own").style.fontFeatureSettings = sign ? '"ss01" 1' : "normal"
  el("own").textContent = field.value
  if (field.value !== previousText || sign !== previousSign) {

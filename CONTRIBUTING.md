@@ -8,22 +8,28 @@ Include the exact text with vowel marks, a screenshot, the font version, app, op
 
 ## Build and test
 
-Use Python 3.13 and put HarfBuzz’s `hb-shape` on your PATH. On macOS, [Homebrew’s HarfBuzz package](https://formulae.brew.sh/formula/harfbuzz) provides the utilities via `brew install harfbuzz`. Check with `hb-shape --version`. The optional image proof uses `hb-view`. Run these commands from the project root in a POSIX shell.
+Use Python 3.13 with Node.js 22 or newer and put HarfBuzz’s `hb-shape` on your PATH. On macOS, [Homebrew’s HarfBuzz package](https://formulae.brew.sh/formula/harfbuzz) provides the utilities via `brew install harfbuzz`. Check with `hb-shape --version`. The optional image proof uses `hb-view`. Run these commands from the project root in a POSIX shell.
 
 ```sh
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python sources/build.py
+bash sources/build.sh
+python sources/check_family.py
 python sources/check.py
 python sources/check_spacing.py
 python sources/check_color.py
 python sources/check_webfonts.py
+python sources/check_browser_weld.py
 ```
 
-The build writes both TTFs to `fonts/` and the complete WOFF2 and WOFF versions to `fonts/web/`. To regenerate only the web files from the current TTFs, run `python sources/webfonts.py`. The web test decodes each file, checks the font tables and compares HarfBuzz shaping with kerning on, kerning off and the wordmark enabled. Keep [the stylesheet](fonts/web/el-ostaa.css) beside the four web fonts. The checks use assertions, so leave Python optimization off. No installed copy of El Ostaa or other typeface is required.
+The shell script compiles the checked-in [UFO](sources/ElOstaa-Regular.ufo) with ufo2ft. The UFO contains quadratic outlines, anchors, the original gold artwork and feature code. The [compiler](sources/compile_fonts.py) derives Shadow from the same outlines and clips the shadow at each joining edge. The browser export comparison uses Node.js 22 or newer. See [the profile results](documentation/QA.md) for the separate Fontspector check.
 
-- [build.py](sources/build.py) contains the drawings, joining forms, mark anchors, ligatures, color layers and OpenType tables. The drawing grid has a downward y-axis. One drawing unit becomes five font units on a 1,700-unit em. Joining strokes span y = −50 to 0.
+For drawing or spacing changes, edit the Python generator and run `python sources/build.py`. **This replaces the UFO.** Preserve any editor changes in the drawing code before regenerating. CI compares the regenerated master to the committed files and compares both builds byte for byte.
+
+The build writes both TTFs to family subdirectories of `fonts/ttf/` and the complete WOFF2 and WOFF versions to `fonts/webfonts/`. To regenerate only the web files from the current TTFs, run `python sources/webfonts.py`. The web test decodes each file, checks the font tables and compares HarfBuzz shaping with kerning on, kerning off and the wordmark enabled. Keep [the stylesheet](fonts/webfonts/el-ostaa.css) beside the four web fonts. The checks use assertions, so leave Python optimization off. No installed copy of El Ostaa or other typeface is required.
+
+- [build.py](sources/build.py) contains the drawings, joining forms, mark anchors, ligatures and UFO generation. The drawing grid has a downward y-axis. One drawing unit becomes five font units on a 1,700-unit em. Joining strokes span y = −50 to 0.
 - [sign.json](sources/sign.json) contains the six original SVG paths in drawing order. The last two are the gold ب and its dot.
 - [spacing.py](sources/spacing.py) derives pair adjustments from the outlines. Keep changes away from joined advances.
 - [check.py](sources/check.py) tests shapes, marks and the earlier tooth and bowl fixes. [check_spacing.py](sources/check_spacing.py) compares both fonts and checks pair positions. [check_color.py](sources/check_color.py) inspects the compiled color layers on both sides of a join.
@@ -33,7 +39,7 @@ The build writes both TTFs to `fonts/` and the complete WOFF2 and WOFF versions 
 Open `index.html` and try **يا حلاوه يا ولاد**, **نَجَّار** and **الشعب يريد الكلام الكبير** at several sizes. Check both fonts. Choose **الخطة ب · اليافطة الأصلية** to see the wordmark, then edit it to check regular shaping. The spacing test compares kerning on and off. For a larger proof run the following command.
 
 ```sh
-hb-view --font-size=90 --margin=24 --background=073749 --text-file=sources/test.txt fonts/ElOstaaColor-Regular.ttf -o proof.png
+hb-view --font-size=90 --font-palette=0 --margin=24 --background=073749 --text-file=sources/test.txt fonts/ttf/elostaashadow/ElOstaaShadow-Regular.ttf -o proof.png
 ```
 
 Include the smallest example that showed the problem and a before-and-after proof in your pull request. Add a regression check when practical. Please contribute only work you can share under the [project license](OFL.txt), and describe the origin of any new artwork.
@@ -49,7 +55,7 @@ python sources/weld.py "الشعب يريد الكلام الكبير" my-proof.
 python sources/weld.py "الخطة ب" my-sign.svg --width-mm 240 --ss01
 ```
 
-![Wireframe of the welded phrase showing the open counters and no cross cuts at joins](docs/Outline.png)
+![Wireframe of the welded phrase showing the open counters and no cross cuts at joins](documentation/Outline.png)
 
 The [proof](examples/Joins.svg), [original wordmark](examples/Plan-B.svg) and [punchline](examples/Punchline.svg) examples are each 300 mm wide for inspection. They contain geometry only. Check the import scale, counters, loose dots, minimum feature size and toolpath preview. Choose kerf compensation, bridges or mounting for the intended material and process. No cutter settings are included.
 
@@ -84,7 +90,7 @@ After a local build and the checks above, run `python sources/package_release.py
 ### Prepare a draft release
 
 1. Check that `VERSION` in `sources/build.py` and the version labels in `index.html` agree. Rebuild and review the six font files, then include any updates in the release commit.
-2. After the reviewed commit is on GitHub, push a tag that matches the font version. For example, version `1.005` uses `v1.005`. To check the match locally, run `python sources/package_release.py --tag v1.005`.
+2. After the reviewed commit is on GitHub, push a tag that matches the font version. For example, version `1.100` uses `v1.100`. To check the match locally, run `python sources/package_release.py --tag v1.100`.
 3. A matching tag push runs the build and enables a separate job with permission to create a draft. That job verifies the checksums and attaches the tested packages. Review the draft, write the release notes and publish it when ready.
 
 A pull request, a push to `main` or a manual run never creates a release. A mismatched tag fails packaging.

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tah.fina" format="2">
+  <advance width="1405"/>
+  <unicode hex="FEC2"/>
+  <anchor x="890" y="1100" name="high"/>
+  <anchor x="825" y="-125" name="low"/>
+  <outline>
+    <contour>
+      <point x="275" y="250" type="qcurve"/>
+      <point x="276" y="250"/>
+      <point x="277" y="250" type="qcurve" smooth="yes"/>
+      <point x="279" y="250"/>
+      <point x="280" y="250" type="qcurve"/>
+      <point x="280" y="250" type="line"/>
+      <point x="451" y="235"/>
+      <point x="490" y="250" type="qcurve"/>
+      <point x="540" y="420"/>
+      <point x="440" y="845" type="qcurve"/>
+      <point x="615" y="1025" type="line"/>
+      <point x="705" y="555"/>
+      <point x="610" y="385" type="qcurve"/>
+      <point x="691" y="480"/>
+      <point x="836" y="599"/>
+      <point x="963" y="657"/>
+      <point x="1071" y="666"/>
+      <point x="1157" y="633"/>
+      <point x="1221" y="571"/>
+      <point x="1260" y="487"/>
+      <point x="1275" y="394"/>
+      <point x="1263" y="299"/>
+      <point x="1243" y="257" type="qcurve"/>
+      <point x="1322" y="250"/>
+      <point x="1405" y="250" type="qcurve"/>
+      <point x="1405" y="0" type="line"/>
+      <point x="1182" y="0"/>
+      <point x="1060" y="97" type="qcurve"/>
+      <point x="810" y="-32"/>
+      <point x="490" y="45" type="qcurve"/>
+      <point x="415" y="-5"/>
+      <point x="277" y="0" type="qcurve"/>
+      <point x="75" y="-3"/>
+      <point x="55" y="295" type="qcurve"/>
+      <point x="148" y="241"/>
+    </contour>
+    <contour>
+      <point x="615" y="235" type="qcurve"/>
+      <point x="845" y="225"/>
+      <point x="1080" y="360" type="qcurve"/>
+      <point x="1064" y="391"/>
+      <point x="1038" y="406" type="qcurve" smooth="yes"/>
+      <point x="923" y="477"/>
+    </contour>
+  </outline>
+</glyph>

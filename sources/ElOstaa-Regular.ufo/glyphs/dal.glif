@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dal" format="2">
+  <advance width="765"/>
+  <unicode hex="062F"/>
+  <unicode hex="FEA9"/>
+  <anchor x="415" y="850" name="high"/>
+  <anchor x="382" y="-120" name="low"/>
+  <outline>
+    <contour>
+      <point x="80" y="285" type="line"/>
+      <point x="300" y="130"/>
+      <point x="580" y="290" type="qcurve"/>
+      <point x="525" y="415"/>
+      <point x="285" y="580" type="qcurve"/>
+      <point x="420" y="775" type="line"/>
+      <point x="645" y="595"/>
+      <point x="710" y="370" type="qcurve"/>
+      <point x="520" y="-100"/>
+      <point x="55" y="35" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

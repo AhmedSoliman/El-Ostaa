@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="meem.fina" format="2">
+  <advance width="902"/>
+  <unicode hex="FEE2"/>
+  <anchor x="427" y="712" name="high"/>
+  <anchor x="392" y="-640" name="low"/>
+  <outline>
+    <contour>
+      <point x="142" y="-515" type="line"/>
+      <point x="7" y="-235"/>
+      <point x="82" y="100" type="qcurve"/>
+      <point x="102" y="225"/>
+      <point x="247" y="475" type="qcurve" smooth="yes"/>
+      <point x="286" y="548"/>
+      <point x="370" y="624"/>
+      <point x="453" y="642"/>
+      <point x="531" y="614"/>
+      <point x="600" y="549"/>
+      <point x="657" y="458"/>
+      <point x="695" y="351"/>
+      <point x="704" y="296" type="qcurve"/>
+      <point x="782" y="250"/>
+      <point x="902" y="250" type="qcurve"/>
+      <point x="902" y="0" type="line"/>
+      <point x="787" y="0"/>
+      <point x="670" y="61" type="qcurve"/>
+      <point x="653" y="34"/>
+      <point x="630" y="19" type="qcurve" smooth="yes"/>
+      <point x="518" y="-51"/>
+      <point x="242" y="140" type="qcurve"/>
+      <point x="167" y="60"/>
+      <point x="282" y="-355" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="342" y="345" type="qcurve"/>
+      <point x="417" y="305"/>
+      <point x="562" y="275" type="qcurve"/>
+      <point x="515" y="415"/>
+      <point x="453" y="422" type="qcurve" smooth="yes"/>
+      <point x="402" y="428"/>
+    </contour>
+  </outline>
+</glyph>

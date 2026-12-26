@@ -62,7 +62,7 @@ def kern_data(G, cmap, forms, liga, anchors):
     letters = {
         n
         for cp, n in cmap.items()
-        if 0x621 <= cp <= 0x6CC
+        if 0x621 <= cp <= 0x763
         and n in anchors
         and n != "tatweel"
         and not n.startswith("uni")
@@ -74,9 +74,9 @@ def kern_data(G, cmap, forms, liga, anchors):
     )
     finish = letters | {b for _, b in forms["fina"]} | set(liga.values())
     stop = {n for n in finish if base(n) not in {a for a, b in forms["init"]}}
-    tails = glyphs("رزژوؤ")
-    digits = [glyphs(s) for s in ("٠١٢٣٤٥٦٧٨٩", "0123456789")]
-    punct = {n for n in G if n.startswith("uni")} - digits[0] - digits[1]
+    tails = glyphs("رزژوؤڑ")
+    digits = [glyphs(s) for s in ("٠١٢٣٤٥٦٧٨٩", "0123456789", "۰۱۲۳۴۵۶۷۸۹")]
+    punct = {n for n in G if n.startswith("uni")} - set.union(*digits)
 
     def percentile(nums, r):
         return sorted(nums)[int(r * (len(nums) - 1))] if nums else 48
@@ -203,7 +203,7 @@ def kern_features(rtl, ltr, extra, S):
         [
             "@TailFirst = [" + first + "];",
             "@TailSecond = [" + second + "];",
-            "@RaisedTails = [waw waw.fina wawHamza wawHamza.fina reh reh.fina zain zain.fina jeh jeh.fina];",
+            "@RaisedTails = [waw waw.fina wawHamza wawHamza.fina reh reh.fina zain zain.fina jeh jeh.fina rreh rreh.fina];",
             "lookup OpenUnder {",
             "lookupflag IgnoreMarks;",
         ]

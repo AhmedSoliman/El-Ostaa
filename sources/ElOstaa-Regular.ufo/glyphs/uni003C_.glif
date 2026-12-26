@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni003C" format="2">
+  <advance width="730"/>
+  <unicode hex="003C"/>
+  <anchor x="365" y="945" name="high"/>
+  <anchor x="365" y="-85" name="low"/>
+  <outline>
+    <contour>
+      <point x="73" y="380" type="line"/>
+      <point x="78" y="535" type="line"/>
+      <point x="658" y="870" type="line"/>
+      <point x="658" y="655" type="line"/>
+      <point x="293" y="460" type="line"/>
+      <point x="658" y="245" type="line"/>
+      <point x="658" y="40" type="line"/>
+    </contour>
+  </outline>
+</glyph>

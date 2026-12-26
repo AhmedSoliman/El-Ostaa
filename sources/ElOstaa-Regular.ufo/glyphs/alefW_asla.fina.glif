@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="alefWasla.fina" format="2">
+  <advance width="505"/>
+  <anchor x="235" y="1355" name="high"/>
+  <anchor x="235" y="-125" name="low"/>
+  <outline>
+    <contour>
+      <point x="505" y="250" type="qcurve"/>
+      <point x="505" y="0" type="line"/>
+      <point x="145" y="0"/>
+      <point x="130" y="275" type="qcurve" smooth="yes"/>
+      <point x="75" y="855" type="line"/>
+      <point x="260" y="1045" type="line"/>
+      <point x="300" y="410" type="line"/>
+      <point x="300" y="331"/>
+      <point x="339" y="291" type="qcurve"/>
+      <point x="390" y="250"/>
+    </contour>
+    <contour>
+      <point x="55" y="1070" type="line"/>
+      <point x="195" y="1280"/>
+      <point x="300" y="1280" type="qcurve" smooth="yes"/>
+      <point x="336" y="1280"/>
+      <point x="383" y="1252"/>
+      <point x="403" y="1207"/>
+      <point x="396" y="1158"/>
+      <point x="362" y="1113"/>
+      <point x="300" y="1085"/>
+      <point x="255" y="1085" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="195" y="1140" type="qcurve"/>
+      <point x="298" y="1133"/>
+      <point x="318" y="1171" type="qcurve" smooth="yes"/>
+      <point x="328" y="1188"/>
+      <point x="320" y="1215" type="qcurve"/>
+      <point x="270" y="1235"/>
+    </contour>
+  </outline>
+</glyph>

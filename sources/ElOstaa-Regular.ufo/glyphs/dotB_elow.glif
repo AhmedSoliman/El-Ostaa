@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotBelow" format="2">
+  <unicode hex="065C"/>
+  <anchor x="0" y="0" name="_low"/>
+  <anchor x="0" y="-152" name="low"/>
+  <outline>
+    <contour>
+      <point x="-60" y="-56" type="line"/>
+      <point x="-5" y="0" type="line"/>
+      <point x="60" y="-56" type="line"/>
+      <point x="5" y="-112" type="line"/>
+    </contour>
+  </outline>
+</glyph>

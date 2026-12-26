@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kasratan" format="2">
+  <unicode hex="064D"/>
+  <anchor x="0" y="0" name="_low"/>
+  <anchor x="0" y="-350" name="low"/>
+  <outline>
+    <contour>
+      <point x="-130" y="-100" type="line"/>
+      <point x="160" y="0" type="line"/>
+      <point x="125" y="-95" type="line"/>
+      <point x="-160" y="-190" type="line"/>
+    </contour>
+    <contour>
+      <point x="-130" y="-220" type="line"/>
+      <point x="160" y="-120" type="line"/>
+      <point x="125" y="-215" type="line"/>
+      <point x="-160" y="-310" type="line"/>
+    </contour>
+  </outline>
+</glyph>

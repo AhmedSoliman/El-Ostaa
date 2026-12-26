@@ -47,7 +47,7 @@ def read_svg(svg):
 
 
 def check():
-    encoded = b64encode((ROOT / "fonts/ElOstaa-Regular.ttf").read_bytes()).decode(
+    encoded = b64encode((ROOT / "fonts/ttf/elostaa/ElOstaa-Regular.ttf").read_bytes()).decode(
         "ascii"
     )
     assert f'"{encoded}"' in (ROOT / "export/font.js").read_text(), (
@@ -59,6 +59,8 @@ def check():
         ("الخطة ب", 240, True),
         ("الخطة ب", 240, False),
         ("نَجَّار", 120, False),
+        ("ٹڈڑ ں ھ ہ ے ݣ", 220, False),
+        ("بٮب بٯب بڡب ۛ", 160, False),
         ("خَطّ الْأُسْطَى", 250, False),
         ("شَمْس نَقْش مِقَصّ مِقْبَض", 175, False),
         ("س ش ص ض ف ـف", 200, False),

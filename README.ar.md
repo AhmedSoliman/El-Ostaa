@@ -2,17 +2,17 @@
 
 صاحب مشروع الخط **أحمد فرغل**
 
-## [جرّب خط الأسطى في المتصفح ◀](https://ahmedsoliman.github.io/El-Ostaa/index.html)
+## [جرّب خط الأسطى في المتصفح ◀](https://el-ostaa.asoli.dev/)
 
-[حكاية الخط ومراجعه بالإنجليزي](docs/DESIGN.md) · [English](README.md)
+[حكاية الخط ومراجعه بالإنجليزي](documentation/DESIGN.md) · [English](README.md)
 
 <p align="center">
-  <a href="https://ahmedsoliman.github.io/El-Ostaa/index.html"><img src="docs/Plan-B-Workshop.png" width="640" alt="يافطة الخطة ب وفيها مفتاح بين فأرة نجارة وكمبيوتر. مبرمج حاليا، نجار مستقبلا."></a>
+  <a href="https://el-ostaa.asoli.dev/"><img src="documentation/Plan-B-Workshop.png" width="640" alt="يافطة الخطة ب وفيها مفتاح بين فأرة نجارة وكمبيوتر. مبرمج حاليا، نجار مستقبلا."></a>
 </p>
 
 الحكاية بدأت بيافطة لورشة نجارة. صاحب مشروع الخط شغله الأساسي البرمجة، وفي يوم سأل نفسه «لو الذكاء الاصطناعي خد شغلي، هعمل إيه؟» الإجابة كانت جاهزة.
 
-**[الخطة ب](docs/Plan-B.png)**<br>
+**[الخطة ب](documentation/Plan-B.png)**<br>
 **مبرمج حاليا، نجار مستقبلا**
 
 الباء الدهبي في اليافطة كانت أول الخيط. عجبنا فيها بطن الحرف الواسع والنقطة اللي شبه المُعيّن. ومن هنا بدأنا نرسم باقي الحروف بنفس الروح.
@@ -21,10 +21,10 @@
 
 | النسخة | للكمبيوتر | للويب | الاستخدام |
 | --- | --- | --- | --- |
-| السادة | [TTF](fonts/ElOstaa-Regular.ttf?raw=true) | [WOFF2](fonts/web/ElOstaa-Regular.woff2?raw=true) · [WOFF](fonts/web/ElOstaa-Regular.woff?raw=true) | لو عايز تختار اللون بنفسك أو تجهّز الحروف للقص |
-| ألوان الورشة | [TTF](fonts/ElOstaaColor-Regular.ttf?raw=true) | [WOFF2](fonts/web/ElOstaaColor-Regular.woff2?raw=true) · [WOFF](fonts/web/ElOstaaColor-Regular.woff?raw=true) | حروف كريمي بضل أحمر وتشكيل دهبي على خلفية غامقة |
+| السادة | [TTF](fonts/ttf/elostaa/ElOstaa-Regular.ttf?raw=true) | [WOFF2](fonts/webfonts/ElOstaa-Regular.woff2?raw=true) · [WOFF](fonts/webfonts/ElOstaa-Regular.woff?raw=true) | لو عايز تختار اللون بنفسك أو تجهّز الحروف للقص |
+| El Ostaa Shadow | [TTF](fonts/ttf/elostaashadow/ElOstaaShadow-Regular.ttf?raw=true) | [WOFF2](fonts/webfonts/ElOstaaShadow-Regular.woff2?raw=true) · [WOFF](fonts/webfonts/ElOstaaShadow-Regular.woff?raw=true) | حروف بضل وتلات مجموعات ألوان على خلفية غامقة |
 
-[ملف تنسيق الويب](fonts/web/el-ostaa.css) · [نزّل المشروع ZIP](https://github.com/AhmedSoliman/El-Ostaa/archive/refs/heads/main.zip)
+[ملف تنسيق الويب](fonts/webfonts/el-ostaa.css) · [نزّل المشروع ZIP](https://github.com/AhmedSoliman/El-Ostaa/archive/refs/heads/main.zip)
 
 **جرّبه من غير إنترنت** · فكّ الضغط وافتح ملف [`index.html`](index.html) في المتصفح. سيب المجلدين `fonts/` و`export/` جنب الملف. التجربة أونلاين بتشتغل عن طريق GitHub Pages.
 
@@ -32,18 +32,24 @@
 
 لو عايز رسمة اليافطة الأصلية، اختار «الخطة ب · اليافطة الأصلية» من **Samples**. أول ما تعدّل الكلام، الحروف بترجع لشكلها العادي. في برامج التصميم اكتب «الخطة ب» من غير تشكيل وفعّل المجموعة الأسلوبية الأولى (ss01). لو البرنامج مفيهوش الاختيار ده، هتلاقي الرسمة كاملة في خانة U+E000 وكلمة «الخطة» لوحدها في U+E001 في جدول حروف الخط.
 
-الخط معمول لليافطات والعناوين. فيه الحروف العربية والتشكيل والأرقام ٠١٢٣ و0123. مفيهوش حروف لاتيني، ومش بيغطّي كل علامات ضبط المصحف.
+اسم النسخة الملوّنة اتغيّر من **El Ostaa Color** لـ **El Ostaa Shadow**. لو عندك تصميم قديم، اختار الاسم الجديد. ألوان الورشة الأصلية **Workshop** هي الاختيار الافتراضي، بحروف كريمي وضل أحمر وتشكيل دهبي على خلفية غامقة. اختار **Paper** للخلفية الفاتحة أو **Neutral** لحروف باللون البترولي.
+
+الخط معمول لليافطات والعناوين. فيه الحروف العربية والتشكيل والأرقام ٠١٢٣ و۰۱۲۳ و0123. مفيهوش حروف لاتيني، ومش بيغطّي كل علامات ضبط المصحف.
+
+## ابنِ الخط من المصدر
+
+استخدم بايثون 3.13 في بيئة افتراضية وشغّل `python -m pip install -r requirements.txt` وبعدها `bash sources/build.sh`. النسختين بيتبنوا من [ملف الخط القابل للتعديل](sources/ElOstaa-Regular.ufo). شوف [خطوات الرسم والبناء](CONTRIBUTING.md#build-and-test) و[نتايج الاختبارات](documentation/QA.md).
 
 ## عيّنة من الخط
 
-![خط الأسطى بألوان الورشة، والحروف العربية والتشكيل والأرقام](docs/Specimen.png)
+![خط الأسطى بألوان الورشة، والحروف العربية والتشكيل والأرقام](documentation/Specimen.png)
 
 ## الخط على الويب
 
-انسخ مجلد [خطوط الويب](fonts/web) بكل محتوياته مع ملف [الرخصة](OFL.txt). ملف التنسيق بيجرّب WOFF2 الأول وبعدين WOFF. [مثال كامل بالألوان](README.md#use-on-a-website).
+انسخ مجلد [خطوط الويب](fonts/webfonts) بكل محتوياته مع ملف [الرخصة](OFL.txt). ملف التنسيق بيجرّب WOFF2 الأول وبعدين WOFF. استخدم `font-palette: --workshop` لألوان الورشة، و`font-palette: --paper` للخلفية الفاتحة، و`font-palette: --neutral` للون البترولي مع نسخة الضل. [مثال كامل بالألوان](README.md#use-on-a-website).
 
 ```html
-<link rel="stylesheet" href="fonts/web/el-ostaa.css">
+<link rel="stylesheet" href="fonts/webfonts/el-ostaa.css">
 <div lang="ar" dir="rtl" style="font: 4rem/1.8 'El Ostaa', sans-serif">
   يا حلاوه يا ولاد
 </div>
@@ -65,7 +71,7 @@
 ٢. حدّد المسارات وادمجها بأمر **Boolean Union**. التجميع العادي (Group) بيسيب الخطوط الداخلية مكانها.<br>
 ٣. راجع مسار القص والمقاس والفراغات جوّه الحروف. خد بالك من النقط والتشكيل عشان دول قطع منفصلة.
 
-![حدود الحروف بعد الدمج من غير خطوط قص عند الوصلات](docs/Outline.png)
+![حدود الحروف بعد الدمج من غير خطوط قص عند الوصلات](documentation/Outline.png)
 
 جرّب [الجملة](examples/Joins.svg) أو [يافطة الخطة ب](examples/Plan-B.svg). عرض كل مثال ٣٠٠ مم، من غير إعدادات للماكينة. لو عايز تصدّر جملتك ببايثون، اتبع [خطوات التجهيز](CONTRIBUTING.md#build-and-test) وشغّل الأمر ده من مجلد المشروع باسم ملف جديد.
 

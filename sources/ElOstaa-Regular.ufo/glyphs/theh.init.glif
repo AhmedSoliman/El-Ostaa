@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="theh.init" format="2">
+  <advance width="470"/>
+  <unicode hex="FE9B"/>
+  <anchor x="230" y="1024" name="high"/>
+  <anchor x="230" y="-125" name="low"/>
+  <outline>
+    <contour>
+      <point x="0" y="250" type="qcurve" smooth="yes"/>
+      <point x="169" y="250"/>
+      <point x="190" y="284" type="qcurve"/>
+      <point x="197" y="299"/>
+      <point x="190" y="320" type="qcurve"/>
+      <point x="140" y="435" type="line"/>
+      <point x="280" y="605" type="line"/>
+      <point x="450" y="273"/>
+      <point x="349" y="123" type="qcurve" smooth="yes"/>
+      <point x="266" y="0"/>
+      <point x="0" y="0" type="qcurve" smooth="yes"/>
+      <point x="-30" y="0"/>
+      <point x="-60" y="30" type="qcurve"/>
+      <point x="-60" y="220" type="line"/>
+      <point x="-30" y="250"/>
+    </contour>
+    <contour>
+      <point x="45" y="715" type="line"/>
+      <point x="140" y="808" type="line"/>
+      <point x="227" y="731" type="line"/>
+      <point x="310" y="813" type="line"/>
+      <point x="415" y="720" type="line"/>
+      <point x="320" y="627" type="line"/>
+      <point x="233" y="704" type="line"/>
+      <point x="150" y="622" type="line"/>
+    </contour>
+    <contour>
+      <point x="140" y="865" type="line"/>
+      <point x="225" y="949" type="line"/>
+      <point x="320" y="865" type="line"/>
+      <point x="235" y="781" type="line"/>
+    </contour>
+  </outline>
+</glyph>

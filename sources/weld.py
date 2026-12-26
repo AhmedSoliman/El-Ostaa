@@ -11,7 +11,13 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-FONT = Path(__file__).resolve().parent.parent / "fonts" / "ElOstaa-Regular.ttf"
+FONT = (
+    Path(__file__).resolve().parent.parent
+    / "fonts"
+    / "ttf"
+    / "elostaa"
+    / "ElOstaa-Regular.ttf"
+)
 
 
 def weld(text, alternate=False):

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uniFD3E" format="2">
+  <advance width="615"/>
+  <unicode hex="FD3E"/>
+  <anchor x="308" y="1225" name="high"/>
+  <anchor x="308" y="-325" name="low"/>
+  <outline>
+    <contour>
+      <point x="315" y="-200" type="line"/>
+      <point x="109" y="61"/>
+      <point x="120" y="396" type="qcurve"/>
+      <point x="60" y="450" type="line"/>
+      <point x="131" y="518" type="line"/>
+      <point x="172" y="808"/>
+      <point x="365" y="1150" type="qcurve"/>
+      <point x="485" y="1095" type="line"/>
+      <point x="356" y="788"/>
+      <point x="322" y="538" type="qcurve"/>
+      <point x="402" y="467" type="line"/>
+      <point x="465" y="529" type="line"/>
+      <point x="555" y="450" type="line"/>
+      <point x="475" y="371" type="line"/>
+      <point x="403" y="434" type="line"/>
+      <point x="311" y="345" type="line"/>
+      <point x="316" y="94"/>
+      <point x="440" y="-85" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

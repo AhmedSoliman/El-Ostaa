@@ -1,0 +1,33 @@
+/* El Ostaa by Ahmed Farghal · SIL Open Font License 1.1 */
+@font-face {
+  font-family: "El Ostaa";
+  src: url("./ElOstaa-Regular.woff2") format("woff2"),
+       url("./ElOstaa-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "El Ostaa Shadow";
+  src: url("./ElOstaaShadow-Regular.woff2") format("woff2"),
+       url("./ElOstaaShadow-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-palette-values --workshop {
+  font-family: "El Ostaa Shadow";
+  base-palette: 0;
+}
+
+@font-palette-values --neutral {
+  font-family: "El Ostaa Shadow";
+  base-palette: 1;
+}
+
+@font-palette-values --paper {
+  font-family: "El Ostaa Shadow";
+  base-palette: 2;
+}

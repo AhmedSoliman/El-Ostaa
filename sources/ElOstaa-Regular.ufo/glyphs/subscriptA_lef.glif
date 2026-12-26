@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="subscriptAlef" format="2">
+  <unicode hex="0656"/>
+  <anchor x="0" y="0" name="_low"/>
+  <anchor x="0" y="-325" name="low"/>
+  <outline>
+    <contour>
+      <point x="-50" y="-80" type="line"/>
+      <point x="25" y="0" type="line"/>
+      <point x="50" y="-215" type="line"/>
+      <point x="-10" y="-285" type="line"/>
+    </contour>
+  </outline>
+</glyph>

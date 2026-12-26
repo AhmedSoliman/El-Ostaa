@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from fontTools.ttLib import TTFont
 
-from webfonts import FAMILIES, FONT_DIR, FORMATS, WEB_DIR
+from webfonts import FAMILIES, FORMATS, WEB_DIR, ttf_path
 
 
 def shape(path, features):
@@ -20,7 +20,7 @@ def shape(path, features):
 def check():
     with TemporaryDirectory() as tmp:
         for family in FAMILIES:
-            source = FONT_DIR / f"{family}.ttf"
+            source = ttf_path(family)
             reference = {f: shape(source, f) for f in ("kern=0", "kern=1", "ss01=1")}
             assert reference["kern=0"] != reference["kern=1"]
             assert reference["ss01=1"] != reference["kern=1"]

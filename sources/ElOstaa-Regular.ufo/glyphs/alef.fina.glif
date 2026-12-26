@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="alef.fina" format="2">
+  <advance width="485"/>
+  <unicode hex="FE8E"/>
+  <anchor x="215" y="1120" name="high"/>
+  <anchor x="215" y="-125" name="low"/>
+  <outline>
+    <contour>
+      <point x="485" y="250" type="qcurve"/>
+      <point x="485" y="0" type="line"/>
+      <point x="125" y="0"/>
+      <point x="110" y="275" type="qcurve" smooth="yes"/>
+      <point x="55" y="855" type="line"/>
+      <point x="240" y="1045" type="line"/>
+      <point x="280" y="410" type="line"/>
+      <point x="280" y="331"/>
+      <point x="319" y="291" type="qcurve"/>
+      <point x="370" y="250"/>
+    </contour>
+  </outline>
+</glyph>

@@ -39,8 +39,8 @@ def check_smooth(weld, y, pair):
 
 
 def audit():
-    plain = FONT_DIR / "ElOstaa-Regular.ttf"
-    paint = FONT_DIR / "ElOstaaColor-Regular.ttf"
+    plain = FONT_DIR / "elostaa" / "ElOstaa-Regular.ttf"
+    paint = FONT_DIR / "elostaashadow" / "ElOstaaShadow-Regular.ttf"
     mono = TTFont(plain).getGlyphSet()
     color = TTFont(paint)
     layers = color["COLR"].ColorLayers
@@ -70,7 +70,7 @@ def audit():
                     assert shadow.contains((x, y)), (name, "shadow", x, y)
                 if side:
                     assert not shadow.contains((x, 15)), (name, "overpaint", x)
-    assert len(entries) == 78 and len(exits) == 61
+    assert len(entries) == 97 and len(exits) == 77
     for (m, a), (n, b) in product(entries.items(), exits.items()):
         # 60 x 250 units, less two quadratic corners of 60 x 30 / 3.
         overlap = sk.op(a, b, sk.PathOp.INTERSECTION)

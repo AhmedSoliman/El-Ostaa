@@ -59,12 +59,12 @@ def audit():
     )
     cases.extend(
         a + mark + b[0] + other + b[1:]
-        for a, b in itertools.product("وارزژؤدذأآإءةٱ", alphabet)
+        for a, b in itertools.product("وارزژؤدذأآإءةٱڑڈے", alphabet)
         for mark, other in [("", "ِ"), ("ِ", "َ"), ("ِّ", "ِّ"), ("ُ", "ٌّ"), ("ْ", "َ"), ("ًّ", "ٍّ")]
     )
     cases.extend(
         x + y
-        for digits in ("٠١٢٣٤٥٦٧٨٩", "0123456789")
+        for digits in ("٠١٢٣٤٥٦٧٨٩", "0123456789", "۰۱۲۳۴۵۶۷۸۹")
         for x, y in itertools.product(digits, repeat=2)
     )
     print(
@@ -75,8 +75,8 @@ def audit():
         len(ltr),
         "LTR adjustments",
     )
-    a = shape(FONT_DIR / "ElOstaa-Regular.ttf", cases)
-    b = shape(FONT_DIR / "ElOstaaColor-Regular.ttf", cases)
+    a = shape(FONT_DIR / "elostaa" / "ElOstaa-Regular.ttf", cases)
+    b = shape(FONT_DIR / "elostaashadow" / "ElOstaaShadow-Regular.ttf", cases)
     assert a == b
 
     @lru_cache(None)
@@ -127,14 +127,15 @@ def audit():
     assert not conflicts
     for word in ("وه", "ولا", "ره", "رلا", "زه", "حرو", "موه"):
         assert sum(
-            i["ax"] for i in shape(FONT_DIR / "ElOstaa-Regular.ttf", [word])[0]
+            i["ax"]
+            for i in shape(FONT_DIR / "elostaa" / "ElOstaa-Regular.ttf", [word])[0]
         ) < sum(
             i["ax"]
             for i in json.loads(
                 subprocess.check_output(
                     [
                         "hb-shape",
-                        FONT_DIR / "ElOstaa-Regular.ttf",
+                        FONT_DIR / "elostaa" / "ElOstaa-Regular.ttf",
                         "-O",
                         "json",
                         "--features=-kern",

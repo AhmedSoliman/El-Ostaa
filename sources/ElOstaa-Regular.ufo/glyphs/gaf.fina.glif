@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gaf.fina" format="2">
+  <advance width="1521"/>
+  <anchor x="1051" y="1400" name="high"/>
+  <anchor x="788" y="-129" name="low"/>
+  <outline>
+    <contour>
+      <point x="566" y="250" type="qcurve"/>
+      <point x="566" y="249" type="line"/>
+      <point x="794" y="226"/>
+      <point x="1086" y="310" type="qcurve"/>
+      <point x="1011" y="510"/>
+      <point x="721" y="615" type="qcurve"/>
+      <point x="771" y="840" type="line"/>
+      <point x="1386" y="1140" type="line"/>
+      <point x="1306" y="915" type="line"/>
+      <point x="926" y="745" type="line"/>
+      <point x="1161" y="590"/>
+      <point x="1226" y="350" type="qcurve"/>
+      <point x="1296" y="250"/>
+      <point x="1521" y="250" type="qcurve"/>
+      <point x="1521" y="0" type="line"/>
+      <point x="1286" y="0"/>
+      <point x="1191" y="185" type="qcurve"/>
+      <point x="1036" y="-29"/>
+      <point x="563" y="0" type="qcurve"/>
+      <point x="405" y="-12"/>
+      <point x="188" y="35"/>
+      <point x="69" y="141"/>
+      <point x="46" y="297"/>
+      <point x="118" y="493"/>
+      <point x="201" y="605" type="qcurve"/>
+      <point x="159" y="435"/>
+      <point x="225" y="346" type="qcurve" smooth="yes"/>
+      <point x="308" y="234"/>
+      <point x="561" y="250" type="qcurve"/>
+      <point x="561" y="250" type="line"/>
+      <point x="562" y="250"/>
+      <point x="563" y="250" type="qcurve" smooth="yes"/>
+      <point x="564" y="250"/>
+    </contour>
+    <contour>
+      <point x="796" y="930" type="line"/>
+      <point x="841" y="1055" type="line"/>
+      <point x="1411" y="1325" type="line"/>
+      <point x="1381" y="1215" type="line"/>
+    </contour>
+  </outline>
+</glyph>

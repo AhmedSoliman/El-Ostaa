@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fathatan" format="2">
+  <unicode hex="064B"/>
+  <anchor x="0" y="0" name="_high"/>
+  <anchor x="0" y="350" name="high"/>
+  <outline>
+    <contour>
+      <point x="-130" y="210" type="line"/>
+      <point x="160" y="310" type="line"/>
+      <point x="125" y="215" type="line"/>
+      <point x="-160" y="120" type="line"/>
+    </contour>
+    <contour>
+      <point x="-130" y="90" type="line"/>
+      <point x="160" y="190" type="line"/>
+      <point x="125" y="95" type="line"/>
+      <point x="-160" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

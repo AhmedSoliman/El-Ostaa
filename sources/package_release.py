@@ -7,12 +7,12 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from fontTools.ttLib import TTFont
-from webfonts import FAMILIES, FORMATS
+from webfonts import FAMILIES, FORMATS, ttf_path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-DESKTOP = [f"fonts/{family}.ttf" for family in FAMILIES]
-WEB = [f"fonts/web/{family}.{fmt}" for family in FAMILIES for fmt in FORMATS]
+DESKTOP = [ttf_path(family).relative_to(ROOT).as_posix() for family in FAMILIES]
+WEB = [f"fonts/webfonts/{family}.{fmt}" for family in FAMILIES for fmt in FORMATS]
 
 
 def version_from_fonts():
@@ -40,7 +40,7 @@ def package(tag=None):
     # Keep the demo's relative paths intact. Exclude caches and local output.
     web = [
         "index.html",
-        "fonts/web/el-ostaa.css",
+        "fonts/webfonts/el-ostaa.css",
         *WEB,
         "export/panel.js",
         "export/weld.js",
@@ -49,6 +49,10 @@ def package(tag=None):
         "export/LICENSES.txt",
     ]
     project = [
+        "AUTHORS.txt",
+        "CONTRIBUTORS.txt",
+        "sources/build.sh",
+        "documentation/QA.md",
         "README.md",
         "README.ar.md",
         "CONTRIBUTING.md",
@@ -56,13 +60,20 @@ def package(tag=None):
         "sources/sign.json",
         "sources/test.txt",
         "sources/HarfBuzz-COPYING.txt",
-        "docs/DESIGN.md",
+        "documentation/DESIGN.md",
     ]
-    for pattern in ("sources/*.py", "docs/*.png", "examples/*.svg"):
+    for pattern in (
+        "sources/*.py",
+        "sources/*.ufo/**/*.glif",
+        "sources/*.ufo/**/*.plist",
+        "sources/*.ufo/*.fea",
+        "documentation/*.png",
+        "examples/*.svg",
+    ):
         project.extend(
             path.relative_to(ROOT).as_posix()
             for path in sorted(ROOT.glob(pattern))
-            if not path.name.startswith(".")
+            if path.is_file() and not path.name.startswith(".")
         )
 
     base = f"El-Ostaa-{version}"

@@ -4,18 +4,17 @@ import json
 import math
 import unicodedata as ud
 from pathlib import Path
-from fontTools.fontBuilder import FontBuilder
-from fontTools.ttLib import TTFont
-from fontTools.pens.ttGlyphPen import TTGlyphPen
+from ufoLib2 import Font
+from fontTools.pens.roundingPen import RoundingPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
-from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.pens.reverseContourPen import ReverseContourPen
 import pathops as sk
 
 SOURCE_DIR = Path(__file__).resolve().parent
-FONT_DIR = SOURCE_DIR.parent / "fonts"
-VERSION = "1.005"
+FONT_DIR = SOURCE_DIR.parent / "fonts" / "ttf"
+VERSION = "1.100"
 COPYRIGHT = (SOURCE_DIR.parent / "OFL.txt").read_text(encoding="utf-8").splitlines()[0]
 # Master drawing grid, y down. All joining strokes meet between -50 and 0.
 S = 5
@@ -112,7 +111,7 @@ def arab(c, name, draw, join=True):
 store(".notdef", "M14 0V-185H143V0Z M30 -16H127V-169H30Z", 157)
 store("space", None, 73, 32)
 cmap[160] = "space"
-for cp in [0x200C, 0x200D, 0x200E, 0x200F, 0x61C, 0x200B, 0xFEFF]:
+for cp in [0x200C, 0x200D, 0x200E, 0x200F, 0x61C, 0x200B, 0xFEFF, 0x2028, 0x2029]:
     store("ctrl%04X" % cp, None, 0, cp)
 sign = json.loads((SOURCE_DIR / "sign.json").read_text())
 ham = "M-19 -19 C-31 -29 -12 -50 3 -50 Q17 -51 21 -40 Q8 -42 -5 -32 Q-12 -26 1 -25 L30 -32 L21 -15 Q-5 -11 -33 1 Q-30 -11 -19 -19Z"
@@ -371,15 +370,20 @@ def fa(l, r, c):
     if r:
         p = "M0 -50 Q17 -48 42 -56 C-2 -81 37 -153 77 -152 C127 -151 155 -108 110 -57 Q133 -49 156 -50V0 Q114 5 77 -26 Q39 2 0 0Z M54 -98 Q63 -84 80 -76 Q96 -83 100 -102 Q68 -119 54 -98Z"
     else:
-        p = "M0 -50 Q56 -45 95 -63 C-16 -31 54 -178 99 -149 Q135 -125 119 -60 Q105 7 0 0Z M65 -100 Q85 -89 101 -97 Q91 -129 65 -100Z"
+        # Keep the old cut-in on the dotted letters and the wider opening
+        # on the new dotless forms.
+        head = "91 -63 C-10 -68" if c in "ٯڡ" else "95 -63 C-16 -31"
+        p = f"M0 -50 Q56 -45 {head} 54 -178 99 -149 Q135 -125 119 -60 Q105 7 0 0Z M65 -100 Q85 -89 101 -97 Q91 -129 65 -100Z"
     d = dots(1 if c == "ف" else 2 if c == "ق" else 3, 76, -191)
+    if c in "ٯڡ":
+        d = None
     if l:
         return union(p, d), 156, 76
-    if c == "ق":
+    if c in "قٯ":
         a = "M35 -75 C-3 48 155 14 149 -52 C42 -14 108 -174 150 -138 Q181 -109 175 -55 "
         a += "Q200 -49 220 -50 V0 Q188 1 171 -17 " if r else ""
         a += "C133 92 -37 106 12 -38 Q24 -68 35 -75Z M120 -91 Q137 -83 153 -89 Q140 -120 120 -91Z"
-        return union(a, move(d, 61, 5)), 220, 136, 91
+        return union(a, move(d, 61, 5) if d else None), 220, 136, 91
     # Draw the entire bowl in one contour. Both curves approach the low
     # point with the same tangent, avoiding a seam under the head.
     if r:
@@ -391,14 +395,15 @@ def fa(l, r, c):
         )
         counter = "M244 -98 Q253 -84 270 -76 Q286 -83 290 -102 Q258 -119 244 -98Z"
     else:
+        head_y = -78 if c == "ڡ" else -51
         a = (
             "M44 -122 C17 -37 184 -29 285 -63 "
-            "C184 -51 244 -178 289 -149 Q325 -125 309 -60 "
+            f"C184 {head_y} 244 -178 289 -149 Q325 -125 309 -60 "
             "C293 5 213 7.439 110.9375 8.359375 "
         )
         counter = "M255 -100 Q275 -89 291 -97 Q281 -129 255 -100Z"
     a += "C32.9375 9.0625 -26.5 -18.5 44 -122Z"
-    return union(a + counter, move(d, 190)), 346, 266, 119
+    return union(a + counter, move(d, 190) if d else None), 346, 266, 119
 
 
 for c, n in zip("فقڤ", ["feh", "qaf", "veh"]):
@@ -513,6 +518,74 @@ for suffix, al in zip(
         ]
 
 
+# Regional Arabic forms. Preserve the join type of the Unicode character,
+# including the dual-joining dotless noon and right-joining yeh barree.
+small_tah = "M-34 0 L-30 -12 H-22 L-27 -47 L-16 -57 L-12 -24 Q16 -50 30 -28 Q44 1 -34 0Z M-9 -13 Q21 -13 18 -23 Q13 -30 -9 -13Z"
+
+
+def retroflex(base, x, y):
+    path, width, *_ = base
+    return union(path, move(small_tah, x, y)), width, x
+
+
+def tteh(l, r):
+    return retroflex(tooth(r), 47, -138) if l else retroflex(bowl(r), 133, -156)
+
+
+def keheh_three(l, r):
+    path, width, x = kaf(l, r, "ک")
+    return union(path, dots(3, x - 11, -225)), width, x
+
+
+def doachashmee(l, r):
+    if l:
+        return heh(l, r, "ه")
+    # Two open counters even at the end of a word.
+    loop = "M76 -162 C221 -85 163 35 84 -19 C-10 29 -20 -58 60 -112 L48 -131Z M48 -77 Q21 -47 69 -56 Q86 -92 48 -77Z M100 -96 Q108 -78 101 -55 Q152 -45 100 -96Z"
+    return (
+        union(loop, "M134 -71 Q160 -50 201 -50 V0 Q128 0 122 -34Z" if r else None),
+        201,
+        86,
+    )
+
+
+def goal(l, r):
+    if not l:
+        return heh(l, r, "ه")
+    stroke = "M0 -50 Q58 -42 85 -98 L117 -129 Q104 -4 0 0Z"
+    return (
+        union(stroke, "M79 -79 Q113 -46 166 -50V0 Q98 1 76 -42Z" if r else None),
+        166,
+        86,
+    )
+
+
+def barree(l, r):
+    tip = "Q229 -50 268 -50V0 Q223 0 208 -35 " if r else "L218 -47 "
+    return (
+        (
+            "M0 38 C7 -17 101 -162 192 -92 "
+            + tip
+            + "Q149 -100 65 11 L225 5 L201 49 Q-9 73 0 38Z"
+        ),
+        268,
+        138,
+    )
+
+
+arab("ٮ", "dotlessBeh", lambda l, r: tooth(r) if l else bowl(r))
+arab("ٯ", "dotlessQaf", lambda l, r: fa(l, r, "ٯ"))
+arab("ٹ", "tteh", tteh)
+arab("ڈ", "ddal", lambda l, r: retroflex(dal(l, r, "د"), 79, -174), False)
+arab("ڑ", "rreh", lambda l, r: retroflex(reh(l, r, "ر"), 87, -124), False)
+arab("ڡ", "dotlessFeh", lambda l, r: fa(l, r, "ڡ"))
+arab("ں", "noonGhunna", lambda l, r: tooth(r) if l else nun(r))
+arab("ھ", "hehDoachashmee", doachashmee)
+arab("ہ", "hehGoal", goal)
+arab("ے", "yehBarree", barree, False)
+arab("ݣ", "kehehThreeDots", keheh_three)
+
+
 # Tashkeel with independent top and bottom attachment zones
 def mark(cp, name, p, below=False):
     p = P(p)
@@ -552,6 +625,8 @@ mark(0x65C, "dotBelow", diamond(0, 0, 12), True)
 mark(0x65D, "dammaReversed", move(damm, 0, 0, -1, 1))
 mark(0x65E, "twoDotsBelow", move(dots(2, 0, 0), 0, 0, 0.65), True)
 mark(0x65F, "wavyHamza", move(ham, 0, 0, 0.8), True)
+mark(0x0615, "smallHighTah", small_tah)
+mark(0x06DB, "threeDotsAbove", move(dots(3, 0, -30), 0, 0, 0.72))
 circle = union(
     *[
         diamond(
@@ -597,6 +672,26 @@ for i, a in enumerate(
     [diamond(0, -79, 31), one, two, three, four, five, six, seven, eight, nine]
 ):
     symbol(chr(0x660 + i), a, pad=15)
+# Extended Arabic-Indic 4, 5 and 6 have their own silhouettes.
+persian_four = "M4 -165 L31 -203 Q45 -138 79 -142 Q63 -202 135 -210 L126 -174 Q94 -174 105 -146 L157 -155 L139 -114 Q93 -93 56 -112 Q74 -30 33 4 Q32 -106 4 -165Z"
+persian_five = "M73 -191 C110 -173 207 -4 128 0 Q91 2 74 -28 Q41 9 12 -6 C-31 -28 25 -151 73 -191Z M72 -131 Q-13 -3 73 -82 Q157 -16 72 -131Z"
+persian_six = "M118 -158 Q36 -196 39 -126 Q57 -97 139 -146 Q109 -51 18 8 L6 -31 L72 -91 C-39 -46 -2 -230 92 -201Z"
+for i, figure in enumerate(
+    [
+        diamond(0, -79, 31),
+        one,
+        two,
+        three,
+        persian_four,
+        persian_five,
+        persian_six,
+        seven,
+        eight,
+        nine,
+    ]
+):
+    symbol(chr(0x6F0 + i), figure, pad=15)
+
 western = [
     ring(83, -100, 76, 106, 40),
     "M3 -158 L69 -201 L92 -200 L85 -49 L121 -48 L107 -4 L0 -4 L14 -44 L46 -46 L50 -140 L4 -113Z",
@@ -622,6 +717,7 @@ period = diamond(0, -20, 22)
 dash = poly(1, -97, 111, -97, 96, -63, -11, -63)
 for c, p in {
     ".": period,
+    "۔": poly(0, -15, 81, -23, 73, 3, -7, 8),
     "،": arc,
     ",": comma,
     ":": union(period, move(period, 0, -86)),
@@ -651,7 +747,41 @@ for c, p in {
         poly(0, -120, 23, -145, 124, -40, 100, -18),
         poly(1, -41, 104, -145, 128, -118, 23, -17),
     ),
+    "₹": union(
+        "M7 -200 H149 L135 -172 H94 Q117 -149 100 -116 Q92 -94 49 -83 L134 -7 L80 -2 L5 -79 L9 -110 Q90 -109 57 -172 H-5Z",
+        poly(1, -151, 145, -151, 132, -128, -9, -128),
+    ),
     "%": percent,
+    "؉": union(
+        slash, diamond(28, -147, 23), diamond(110, -44, 23), diamond(162, -44, 23)
+    ),
+    "؍": move(slash, 0, 0, 0.9, 0.8),
+    "٭": poly(
+        68,
+        -186,
+        86,
+        -130,
+        145,
+        -130,
+        98,
+        -95,
+        116,
+        -40,
+        68,
+        -74,
+        20,
+        -40,
+        38,
+        -95,
+        -9,
+        -130,
+        50,
+        -130,
+    ),
+    "﴾": union(bracket, diamond(28, -90, 36), diamond(74, -90, 17)),
+    "﴿": move(
+        union(bracket, diamond(28, -90, 36), diamond(74, -90, 17)), 100, 0, -1, 1
+    ),
     "٪": union(slash, diamond(28, -147, 23), diamond(110, -44, 23)),
     "٫": comma,
     "٬": arc,
@@ -699,7 +829,11 @@ for c, p in {
         -143,
     ),
 }.items():
-    symbol(c, p)
+    if c in "×<>":
+        x, _, right, _ = P(p).bounds
+        symbol(c, p, pad=(146 - (right - x)) / 2)
+    else:
+        symbol(c, p)
 for c, a in [("“", '"'), ("”", '"'), ("−", "-"), ("‑", "-"), ("‐", "-"), (" ", " ")]:
     cmap[ord(c)] = cmap[ord(a)]
 
@@ -787,8 +921,8 @@ for name, (path, width) in original_paths.items():
 
 
 # OpenType features and font assembly
-if __name__ == "__main__":
-    FONT_DIR.mkdir(exist_ok=True)
+def write_master():
+    master = Font()
 
     def anchor(xy):
         return "<anchor %d %d>" % (round(S * xy[0]), round(-S * xy[1]))
@@ -810,7 +944,7 @@ if __name__ == "__main__":
         + "\n} rlig;"
     )
     features.append(
-        "feature ss01 {sub alef lam.init khah.medi tah.medi tehMarbuta.fina space beh by planLogo; sub alef lam.init khah.medi tah.medi tehMarbuta.fina by planWord;} ss01;"
+        'feature ss01 { featureNames { name "Original workshop sign"; }; sub alef lam.init khah.medi tah.medi tehMarbuta.fina space beh by planLogo; sub alef lam.init khah.medi tah.medi tehMarbuta.fina by planWord;} ss01;'
     )
     for n, (cl, height) in marks.items():
         features.append("markClass %s <anchor 0 0> @%s;" % (n, cl))
@@ -842,103 +976,92 @@ if __name__ == "__main__":
             % (n, anchor((0, (height + 8) * (1 if cl == "low" else -1))), cl)
         )
     features.append("} mkmk;")
+    # GDEF positions are measured from the left, also for RTL ligatures.
+    features.append("table GDEF {")
+    for name in liga.values():
+        features.append(f"LigatureCaretByPos {name} {round(G[name][1] * S / 2)};")
+    features += [
+        "LigatureCaretByPos planWord 635 1435 2225 2815;",
+        "LigatureCaretByPos planLogo 1505 1560 2150 2950 3740 4330;",
+        "} GDEF;",
+    ]
     fea = "\n".join(features)
 
-    def compilefont(color):
-        fb = FontBuilder(1700, isTTF=True)
-        gly = {}
-        metrics = {}
-        layers = {}
+    master.features.text = fea + "\n"
+    info = master.info
+    info.familyName = "El Ostaa"
+    info.styleName = "Regular"
+    info.unitsPerEm = 1700
+    info.versionMajor, info.versionMinor = map(int, VERSION.split("."))
+    info.openTypeHeadCreated = "2026/12/26 00:00:00"
+    info.copyright = COPYRIGHT
+    info.openTypeNameDesigner = "Ahmed Farghal"
+    info.openTypeNameDesignerURL = "https://asoli.dev"
+    info.openTypeNameManufacturer = "The El Ostaa Project Authors"
+    info.openTypeNameManufacturerURL = "https://github.com/AhmedSoliman/El-Ostaa"
+    info.openTypeNameDescription = (
+        "Egyptian Arabic display lettering inspired by painted workshop signs."
+    )
+    info.openTypeNameLicense = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+    info.openTypeNameLicenseURL = "https://openfontlicense.org"
+    info.ascender, info.descender = 1700, -850
+    info.openTypeHheaAscender, info.openTypeHheaDescender = (
+        info.ascender,
+        info.descender,
+    )
+    info.openTypeOS2TypoAscender, info.openTypeOS2TypoDescender = (
+        info.ascender,
+        info.descender,
+    )
+    info.openTypeHheaLineGap = info.openTypeOS2TypoLineGap = 0
+    info.openTypeOS2WinAscent, info.openTypeOS2WinDescent = 2200, 1100
+    info.openTypeOS2VendorID = "OSTA"
+    info.openTypeOS2WeightClass = 400
+    info.openTypeOS2Type = []
+    info.openTypeOS2Selection = [7, 8]
+    info.openTypeOS2CodePageRanges = [6]
+    info.openTypeGaspRangeRecords = [
+        dict(rangeMaxPPEM=65535, rangeGaspBehavior=[0, 1, 2, 3])
+    ]
 
-        def obj(n, p, w):
-            pen = TTGlyphPen(None)
-            p.draw(TransformPen(Cu2QuPen(pen, 0.55), (S, 0, 0, -S, 0, 0)))
-            glyph = pen.glyph()
-            glyph.recalcBounds(gly)
-            gly[n] = glyph
-            metrics[n] = (round(w * S), getattr(glyph, "xMin", 0))
+    def draw(glyph, path):
+        pen = RoundingPen(glyph.getPen())
+        if glyph.name in ("uni005C", "uniFD3F", "dammaReversed", "uni061F", "uni0029"):
+            pen = ReverseContourPen(pen)
+        path.draw(TransformPen(Cu2QuPen(pen, 0.55), (S, 0, 0, -S, 0, 0)))
 
-        for n, (p, w) in original_paths.items():
-            obj(n, join_curve(p, w, *join_sides(n), extend=True), w)
-        if color:
-            for n, (p, w) in G.items():
-                if not p.points or n == ".notdef":
-                    continue
-                # Both paints use the same inward-curving overlap, offset by the shadow.
-                left, right = join_sides(n)
-                face = join_curve(original_paths[n][0], w, left, right, extend=True)
-                obj(n + ".front", face, w)
-                if n in marks:
-                    layers[n] = [(n + ".front", 2)]
-                    continue
-                shade = move(face, 10, 15)
-                if right:
-                    shade = sk.op(
-                        shade,
-                        P(poly(w - 6, -50, w + 14, -50, w + 14, 0, w - 6, 0)),
-                        sk.PathOp.DIFFERENCE,
+    for name, (path, width) in original_paths.items():
+        glyph = master.newGlyph(name)
+        glyph.width = round(width * S)
+        glyph.unicodes = sorted(cp for cp, n in cmap.items() if n == name)
+        draw(glyph, join_curve(path, width, *join_sides(name), extend=True))
+        if name in anchors:
+            pairs = anchors[name] if name in liga.values() else [anchors[name]]
+            for index, pair in enumerate(pairs, 1):
+                for label, (x, y) in zip(("high", "low"), pair):
+                    suffix = f"_{index}" if len(pairs) > 1 else ""
+                    glyph.appendAnchor(
+                        dict(name=label + suffix, x=round(x * S), y=round(-y * S))
                     )
-                obj(n + ".shade", shade, w)
-                layers[n] = [(n + ".shade", 0), (n + ".front", 1)]
-                if n == "planLogo":
-                    x = P(union(*sign)).bounds[0]
-                    obj(n + ".gold", move(union(*sign[4:]), 17 - x, -340), w)
-                    layers[n].append((n + ".gold", 2))
-        fb.setupGlyphOrder(list(gly))
-        fb.setupCharacterMap(cmap)
-        fb.setupGlyf(gly)
-        fb.setupHorizontalMetrics(metrics)
-        fb.setupHorizontalHeader(ascent=1900, descent=-950, lineGap=0)
-        family = "El Ostaa" + (" Color" if color else "")
-        ps = family.replace(" ", "") + "-Regular"
-        fb.font["head"].fontRevision = float(VERSION)
-        fb.setupNameTable(
-            dict(
-                familyName=family,
-                styleName="Regular",
-                uniqueFontIdentifier=ps + " " + VERSION,
-                fullName=family,
-                psName=ps,
-                version="Version " + VERSION,
-                copyright=COPYRIGHT,
-                designer="Ahmed Farghal",
-                licenseDescription="This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available at https://openfontlicense.org/",
-                licenseInfoURL="https://openfontlicense.org/",
-                description="خط الأسطى | Egyptian workshop display lettering. Arabic with tashkeel.",
+        if name in marks:
+            label, height = marks[name]
+            glyph.appendAnchor(dict(name="_" + label, x=0, y=0))
+            glyph.appendAnchor(
+                dict(
+                    name=label,
+                    x=0,
+                    y=round((height + 8) * S) * (1 if label == "high" else -1),
+                )
             )
-        )
-        fb.setupOS2(
-            sTypoAscender=1900,
-            sTypoDescender=-950,
-            usWinAscent=2000,
-            usWinDescent=1000,
-            fsSelection=64,
-            usWeightClass=400,
-        )
-        fb.setupPost()
-        fb.setupMaxp()
-        addOpenTypeFeaturesFromString(fb.font, fea)
-        if color:
-            fb.setupCPAL(
-                [
-                    [
-                        (171 / 255, 50 / 255, 27 / 255, 1),
-                        (1, 237 / 255, 197 / 255, 1),
-                        (1, 180 / 255, 27 / 255, 1),
-                    ]
-                ]
-            )
-            fb.setupCOLR(layers, version=0)
-        dest = FONT_DIR / (ps + ".ttf")
-        fb.save(dest)
-        f = TTFont(dest, checkChecksums=2)
-        for tag in f.keys():
-            f[tag]
-        print(ps, len(gly), len(cmap))
+    master.glyphOrder = list(original_paths)
+    gold = master.layers.newLayer("gold").newGlyph("planLogo")
+    gold.width = master["planLogo"].width
+    draw(gold, move(union(*sign[4:]), 17 - P(union(*sign)).bounds[0], -340))
+    master.save(SOURCE_DIR / "ElOstaa-Regular.ufo", overwrite=True)
 
-    compilefont(False)
-    compilefont(True)
 
-    from webfonts import export as export_webfonts
+if __name__ == "__main__":
+    write_master()
+    from compile_fonts import build
 
-    export_webfonts()
+    build()

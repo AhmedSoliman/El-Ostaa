@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="noonAbove" format="2">
+  <unicode hex="0658"/>
+  <anchor x="0" y="0" name="_high"/>
+  <anchor x="0" y="273" name="high"/>
+  <outline>
+    <contour>
+      <point x="-137" y="83" type="qcurve" smooth="yes"/>
+      <point x="-147" y="149"/>
+      <point x="-122" y="167" type="qcurve" smooth="yes"/>
+      <point x="-109" y="177"/>
+      <point x="-87" y="173" type="qcurve"/>
+      <point x="-95" y="136"/>
+      <point x="-81" y="90"/>
+      <point x="-49" y="69"/>
+      <point x="-8" y="69"/>
+      <point x="35" y="87"/>
+      <point x="69" y="118"/>
+      <point x="87" y="160"/>
+      <point x="83" y="183" type="qcurve"/>
+      <point x="133" y="233" type="line"/>
+      <point x="168" y="43"/>
+      <point x="28" y="3" type="qcurve"/>
+      <point x="-117" y="-17"/>
+    </contour>
+  </outline>
+</glyph>
