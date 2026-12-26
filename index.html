@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 :root{--ink:#073749;--rust:#a43216;--gold:#ffba37;--line:#cdb998;--paper:#fffaf0}
 body{background:#fcf0db;color:var(--ink);margin:0 auto;padding:0 4vw 18px;max-width:1240px;font:14px/1.45 system-ui,sans-serif}
-header,footer,.bar,.tools,.controls,label,h1,#save{display:flex;align-items:center;gap:12px}
+header,footer,.bar,.controls,label,h1,#save{display:flex;align-items:center;gap:12px}
 header,footer,.bar{justify-content:space-between}
 header{padding:14px 0 12px;border-bottom:2px solid;margin-bottom:20px}
 h1,h2{margin:0;font:bold 18px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase}
@@ -17,18 +17,20 @@ header span{font:36px/1.25 "El Ostaa"}
 a,input,textarea,button{color:inherit;accent-color:var(--rust)}
 button,input{font:inherit}
 button{border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;padding:8px 12px}
-button:hover,button[aria-expanded=true],#samples button[aria-pressed=true]{background:#fbe1ad}
+:where(#samples) button{background:var(--paper)}
+button:hover,button[aria-expanded=true],button[aria-pressed=true]{background:#fbe1ad}
 :focus-visible{outline:3px solid #167190;outline-offset:2px}
 .editor{border:1px solid #b59b74;border-radius:10px;background:var(--paper);margin-bottom:16px}
-.tools{padding:6px 8px;gap:4px}
-.tools button{white-space:nowrap}
-.tools button::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
-.tools button[aria-expanded=true]::after{transform:rotate(225deg)}
+#tashkeel{margin:6px 8px;white-space:nowrap}
+#tashkeel::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
+#tashkeel[aria-expanded=true]::after{transform:rotate(225deg)}
 textarea{width:100%;min-width:0;display:block;resize:none;min-height:54px;border:none;border-inline-end:1px solid var(--line);background:transparent;padding:0 16px;font:30px/1.8 "El Ostaa",sans-serif;border-radius:0 10px 10px 0}
 textarea:focus{outline:2px solid #167190;outline-offset:-2px}
 .drawer{border-top:1px solid var(--line);padding:12px}
 #samples,#marks{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.drawer button{border-color:var(--line)}
+#samples{margin-bottom:16px;gap:6px}
+#samples button,.drawer button{border-color:var(--line)}
+#samples button{font-size:20px;padding-inline:7px}
 button[lang=ar]{font:23px/1.5 "El Ostaa";padding:3px 10px}
 #sign{color:var(--rust);border-color:var(--rust)}
 #marks{margin-top:8px}
@@ -65,9 +67,9 @@ footer a:hover{color:var(--rust)}
   h1{font-size:clamp(12px,3.8vw,15px);letter-spacing:1.5px}
   .editor .bar{flex-direction:column-reverse;gap:0}
   textarea{border:none;border-radius:10px 10px 0 0;font-size:26px;min-height:48px}
-  .tools{width:100%;border-top:1px solid var(--line);padding:3px 6px}
-  .tools button{flex:1}
-  #phrases{max-height:45vh;overflow-y:auto}
+  #tashkeel{width:100%;margin:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+  #samples{gap:5px;margin-bottom:12px}
+  #samples button{font-size:18px;padding:3px 5px}
   article{padding:22px 18px;gap:6px;min-height:132px}
   .star{width:14px}
   .settings,.controls{font-size:13px;gap:6px;flex-wrap:wrap}
@@ -79,7 +81,6 @@ footer a:hover{color:var(--rust)}
   #cut-preview{padding:12px;margin:10px 0}
   #cut-preview svg{height:90px}
   .controls{display:contents}
-  #samples{justify-content:flex-end}
   #mm{width:74px}
   #save{font-size:13px;justify-content:center;padding:10px;flex:auto}
   .controls small{order:1;width:100%;font-size:12px}
@@ -90,16 +91,11 @@ footer a:hover{color:var(--rust)}
   <span lang="ar" dir="rtl">خَطّ الْأُسْطَى</span>
 </header>
 <main>
+  <nav id="samples" dir="rtl" aria-label="Samples"><button type="button" id="sign" lang="ar" dir="rtl" aria-pressed="false" title="Original workshop sign">الخطة ب · اليافطة الأصلية</button></nav>
   <div class="editor">
     <div class="bar">
-      <div class="tools">
-        <button aria-controls="phrases" aria-expanded="false">Samples</button>
-        <button aria-controls="vowels" aria-expanded="false">Tashkeel</button>
-      </div>
-      <textarea aria-label="Type Arabic here" placeholder="اكتب هنا" rows="1" spellcheck="false" id="entry" lang="ar" dir="rtl">الشعب يريد الكلام الكبير</textarea>
-    </div>
-    <div class="drawer" id="phrases" hidden>
-      <nav id="samples" aria-label="Samples"><button type="button" id="sign" lang="ar" dir="rtl" aria-pressed="false" title="Original workshop sign">الخطة ب · اليافطة الأصلية</button></nav>
+      <button id="tashkeel" aria-controls="vowels" aria-expanded="false">Tashkeel</button>
+      <textarea aria-label="Type Arabic here" placeholder="اكتب هنا" rows="1" spellcheck="false" id="entry" lang="ar" dir="rtl">الشَّعْبُ يُرِيدُ الْكَلَامَ الْكَبِيرَ</textarea>
     </div>
     <div class="drawer" id="vowels" hidden>
       <small>Insert a mark at the cursor</small>
@@ -166,28 +162,17 @@ SOFTWARE.
 <script>
 const el = id => document.getElementById(id)
 const field = el("entry")
-const tools = document.querySelectorAll(".tools button")
-function openDrawer(active) {
-  for (const tool of tools) {
-    const expanded = tool === active
-    el(tool.getAttribute("aria-controls")).hidden = !expanded
-    tool.setAttribute("aria-expanded", String(expanded))
-  }
+const tashkeel = el("tashkeel")
+const vowels = el("vowels")
+function showMarks(open) {
+  vowels.hidden = !open
+  tashkeel.setAttribute("aria-expanded", String(open))
 }
-for (const tool of tools) {
-  tool.onclick = () => openDrawer(tool.getAttribute("aria-expanded") === "true" ? null : tool)
-}
+tashkeel.onclick = () => showMarks(vowels.hidden)
 document.querySelector(".editor").addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    const active = document.querySelector('.tools button[aria-expanded="true"]')
-    openDrawer(null)
-    active?.focus()
-  }
-})
-el("samples").addEventListener("click", event => {
-  if (event.target.closest("button")) {
-    openDrawer(null)
-    tools[0].focus({preventScroll:true})
+  if (event.key === "Escape" && !vowels.hidden) {
+    showMarks(false)
+    tashkeel.focus()
   }
 })
 // Fit the first line and samples until the reader chooses a display size.
@@ -213,7 +198,10 @@ document.fonts.ready.then(fitLettering)
 let sign = false
 let previousText, previousSign
 function refresh(){
- el("sign").setAttribute("aria-pressed", String(sign))
+ for (const choice of el("samples").children) {
+   const selected = choice === el("sign") ? sign : choice.textContent === field.value
+   choice.setAttribute("aria-pressed", String(selected))
+ }
  el("own").style.fontFamily=el("paint").checked? '"El Ostaa Shadow", "El Ostaa", sans-serif' : '"El Ostaa", sans-serif'
  el("own").style.fontFeatureSettings = sign ? '"ss01" 1' : "normal"
  el("own").textContent = field.value
@@ -241,7 +229,7 @@ function button(parent, label, title, fn) {
   b.onclick = fn
   el(parent).appendChild(b)
 }
-for(const s of ["الشعب يريد الكلام الكبير","يا حلاوه يا ولاد","ورشة حروف ريشة","وردة زينة إزاز","وِلَاد رَمْل حُرُوف","خَطّ الْأُسْطَى","نَجَّار","ف   ـف   خَفِيف   رَفّ","س ش ص ض","شَمْس نَقْش مِقَصّ مِقْبَض","هنا بنغلط بنفسنا","مُبَرْمِج حَالِيًّا، نَجَّار مُسْتَقْبَلًا"])button("samples",s,s,()=>sample(s))
+for(const s of [field.defaultValue,"يا حلاوه يا ولاد","ورشة المرسيدس","الحب جاني","ورشة حروف ريشة","وردة زينة إزاز","وِلَاد رَمْل حُرُوف","خَطّ الْأُسْطَى","نَجَّار","ف   ـف   خَفِيف   رَفّ","س ش ص ض","شَمْس نَقْش مِقَصّ مِقْبَض","هنا بنغلط بنفسنا","مُبَرْمِج حَالِيًّا، نَجَّار مُسْتَقْبَلًا"])button("samples",s,s,()=>sample(s))
 const labels=["Fathatan","Dammatan","Kasratan","Fatha","Damma","Kasra","Shadda","Sukun","Maddah","Hamza above","Hamza below","Dagger alef"]
 Array.from("ًٌٍَُِّْٰٕٓٔ").forEach((m,i)=>button("marks","◌"+m,labels[i],()=>{sign=false;field.setRangeText(m,field.selectionStart,field.selectionEnd,"end");field.focus();refresh()}))
 const clearMarks = document.createElement("button")

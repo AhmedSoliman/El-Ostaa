@@ -31,7 +31,7 @@ The gold ب on that sign gave the alphabet its broad bowl. [Read how six paths b
 
 Open either TTF in your system’s font installer. Set text right to left, use zero tracking and allow space above and below for stacked marks. El Ostaa Shadow replaces El Ostaa Color from 1.005. Choose the new family in existing documents or CSS. It uses COLR v0 with three palettes. Workshop is the default, with cream lettering, a red shadow and gold marks for dark backgrounds. Choose Paper for a light surface or Neutral for teal lettering. If your app shows a single color, check the result in the tester.
 
-Open **Samples** and choose **الخطة ب · اليافطة الأصلية** to see the original sign. Editing the sample returns to regular lettering. In a design app, type **الخطة ب** without vowel marks and enable stylistic set 01 (`ss01`). If your app lacks stylistic sets, the complete wordmark is also at U+E000 and the word الخطة at U+E001. These private characters require El Ostaa.
+Choose **الخطة ب · اليافطة الأصلية** from the samples above the editor to see the original sign. Editing the sample returns to regular lettering. In a design app, type **الخطة ب** without vowel marks and enable stylistic set 01 (`ss01`). If your app lacks stylistic sets, the complete wordmark is also at U+E000 and the word الخطة at U+E001. These private characters require El Ostaa.
 
 ## Type specimen
 
@@ -73,7 +73,7 @@ For a light surface, use `font-palette: --paper` and a light background. For tea
 
 ### Export directly from the tester
 
-1. Open [the tester](index.html) and enter one line of Arabic. For the original wordmark, open **Samples** and choose **الخطة ب · اليافطة الأصلية**.
+1. Open [the tester](index.html) and enter one line of Arabic. For the original wordmark, choose **الخطة ب · اليافطة الأصلية** above the editor.
 2. Set **Width** in millimetres. The **Live cut preview** below the lettering updates automatically as you type. It shows the welded paths, dimensions and number of closed contours. **Display size** only changes the lettering on screen.
 3. Select **Download welded SVG**. The download uses the monochrome outlines even with Workshop colors on. It works offline without Python. Check the scale, loose dots and inner counters in your cutting software before setting tool compensation.
 
